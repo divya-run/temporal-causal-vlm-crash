@@ -1,0 +1,41 @@
+T23 AccidentBench / M4R download log
+Date: Nov 17, 2026
+Source: Hugging Face dataset Open-Space-Reasoning/M4R
+Note: SafeRL-Lab/AccidentBench does not exist as a Hugging Face
+dataset (HF API returned RepositoryNotFound / 401). The T23 plan
+v1 identifies M4R as the AccidentBench dataset source, so M4R
+land_space was downloaded instead. The AccidentBench code repo
+is github.com/SafeRL-Lab/AccidentBench, the data is M4R.
+
+What was downloaded, to ~/workspace/cmpe-249-t23/datasets/M4R/
+- All land_space QA JSONs: temporal_causal_reasoning.json,
+  spatial_reasoning.json, intent_goal_reasoning.json, all
+  difficulties (easy/medium/hard) and lengths (short/medium/long),
+  73 files, 9.4 MB total.
+- Videos: land_space/short/videos/000001.mp4 to 000060.mp4,
+  60 videos, about 30 MB. Total dataset folder: 40 MB.
+
+Why only 60 videos, not the full set:
+- Full land_space alone is 11.4 GB (1,810 files). Full M4R is larger.
+- The T23 plan calls for a diagnostic set of about 100 clips,
+  cut to 60 if needed. 60 clips is that cut set.
+- land_space/short/easy temporal_causal_reasoning.json has
+  1,505 questions over 1,499 scenes, about 1 question per scene,
+  so scenes 000001-000060 give 60 distinct clips with ground truth.
+
+Verified example:
+- 000001.mp4, 526,859 bytes, exists and is a video file.
+- Its temporal question: "How many cars are passed before
+  collision in this video?", ground truth A, options
+  C. [8,11], B. [0,3], A. [4,7].
+
+How to download more later (same venv):
+  ~/workspace/cmpe-249-t23/venv/bin/python
+  from huggingface_hub import snapshot_download
+  snapshot_download(repo_id="Open-Space-Reasoning/M4R",
+    repo_type="dataset",
+    local_dir="~/workspace/cmpe-249-t23/datasets/M4R",
+    allow_patterns=["land_space/short/videos/000061.mp4", ...])
+
+Runs still need HPC: Qwen2.5-VL-7B/3B, A100/H100, not P100.
+No runs have been done yet. This download is data only.

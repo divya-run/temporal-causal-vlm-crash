@@ -1,0 +1,282 @@
+CMPE 249 — Team Project T23
+Diagnosing and Repairing Temporal-Causal Reasoning Failures
+in Compact VLMs for Roadside Crash Understanding
+Plain working plan — v1, Oct 22, 2026. Nothing here is a result yet.
+
+================================================================
+1. THE IDEA IN ONE PARAGRAPH
+================================================================
+Compact vision-language models (VLMs) can describe a crash video
+fluently: "the red car ran the light and hit the truck." The
+description sounds right even when the reasoning is wrong — the
+model may have the event order backwards, may invent a cause it
+never saw, or may answer from the single frame showing the wreck
+without using the video at all. This project (a) DIAGNOSES those
+temporal-causal failures with controlled probes, and (b) tests
+whether simple REPAIRS fix them. The science is in the probes:
+if a model's answers do not change when you shuffle or reverse
+the frames, it was never reasoning about time — whatever its
+scores on normal questions say.
+
+Research questions:
+  RQ1  How much of a compact VLM's crash understanding is real
+       temporal-causal reasoning, and how much is single-frame
+       and language shortcuts?
+  RQ2  Which failure type is most common, and does it depend on
+       the failure being about ORDER, CAUSE, TIME, or ACTOR?
+  RQ3  Which repair gives the biggest gain per unit of effort:
+       structured prompting, detector evidence, or fine-tuning?
+
+================================================================
+2. THE 5 FAILURES WE DIAGNOSE
+================================================================
+F1  Order blindness
+    Answers stay the same when frames are shuffled or the video
+    is reversed. The model describes a plausible story, not the
+    actual sequence. (Published stress tests find even large
+    VLMs confidently describe reversed scenes as forward.)
+F2  Outcome bias (hindsight)
+    Seeing the wreck at the end, the model "knows" a crash was
+    coming and invents pre-crash warning signs that are not in
+    the early frames. Test: show only the pre-crash segment and
+    ask what happens next / what is going wrong.
+F3  Cause hallucination
+    The stated cause is plausible but wrong: wrong triggering
+    action (braking vs swerving vs light violation), or a cause
+    that appears nowhere in the video.
+F4  Temporal mislocalisation
+    The model puts the crash moment, or the triggering action,
+    at the wrong time (early / late by seconds).
+F5  Actor attribution error
+    Right events, wrong vehicle or pedestrian attached to them.
+
+================================================================
+3. THE 5 DIAGNOSTIC PROBES  (the heart of the project)
+================================================================
+Each probe changes ONE thing about the input and measures how
+much the answer changes. A model that reasons temporally must
+get worse under P1–P3 and must fail P4. A model using shortcuts
+barely notices.
+
+P1  Shuffle      Randomly permute frames.
+                 Expect (healthy): causal answers collapse.
+                 Measure: Order Sensitivity Score =
+                 accuracy(original) − accuracy(shuffled).
+                 A score near 0 is the headline failure.
+P2  Reverse      Play the video backwards.
+                 Expect: model should flag reversed causality
+                 ("the cars separate and drive away").
+P3  Truncate     Pre-crash frames only, then post-crash only.
+                 Expect: pre-only exposes outcome bias (F2);
+                 post-only should NOT be enough to name a cause.
+P4  Single frame Give only the clearest crash frame.
+                 Expect: model should refuse / hedge on cause
+                 questions. If it answers as well as with the
+                 full video, the video was decoration (F3/F5).
+P5  Drop         Remove every second frame, then use 4 frames
+                 instead of 16. Measures how much temporal
+                 resolution the model actually uses.
+
+Probes are cheap: no training, just re-running inference on
+modified inputs. This is what makes the project feasible.
+
+================================================================
+4. DATA
+================================================================
+Primary:  CADP (Car Accident Detection and Prediction, CMU)
+  - 1,416 roadside CCTV video segments of real accidents.
+  - 205 segments have full spatio-temporal annotation.
+  - Fixed roadside cameras = exactly the "roadside" setting in
+    the title; varied weather and lighting.
+Secondary: DoTA (Detection of Traffic Anomaly)
+  - 4,677 dashcam videos, 9 anomaly categories (vehicle ahead,
+    lateral, oncoming, turning/crossing, pedestrian, obstacle,
+    out-of-control, ...), with temporal + spatial annotation.
+  - Use a subset as a generalisation check: does a failure
+    found on CCTV also appear on moving-camera video?
+Optional:  WTS dataset (AI City Challenge) — videos with
+  fine-grained multi-phase captions, if access is easy.
+
+Our own diagnostic set (the main artefact we produce):
+  - ~100 clips (mostly CADP, some DoTA), each labelled by us:
+      * crash start time (seconds)
+      * the 2–4 key events in order (the timeline)
+      * the actors involved in each event
+      * cause category (from a fixed short list)
+  - 4 questions per clip (400 QA total):
+      Q1 what happened, in order?      (order)
+      Q2 what caused the crash?        (cause)
+      Q3 when did the crash start?     (time)
+      Q4 which vehicle/pedestrian did X? (actor)
+  - Double-label ~20% of clips by a second person to check
+    label agreement. Cause questions need this most.
+
+================================================================
+5. MODELS  (compact, runnable on the class HPC)
+================================================================
+Main:        Qwen2.5-VL-7B-Instruct   (strong open video VLM)
+Compact:     Qwen2.5-VL-3B-Instruct   (the "compact" comparison)
+Optional 3rd: SmolVLM2-2.2B or InternVL2.5-4B, if time allows.
+Frame input: 8 and 16 frames per clip, sampled uniformly.
+Everything zero-shot for the diagnosis phase. No training until
+the repair phase, and training is a stretch goal there (R3).
+
+HPC notes (from Prof. Liu's hpc3 tutorial):
+  - Ask Slurm for A100 or H100 (--gres=gpu:a100:1), NOT P100.
+    P100 is 12 GB, Pascal (sm_60), and current transformers /
+    PyTorch builds for Qwen2.5-VL will not run on it.
+  - The shared course env (mmdet3d-cu118, torch 2.1) is built
+    for 3D detection, not VLMs — expect to make our own conda
+    env in the students folder for this project.
+  - Set HF_HOME / TORCH_HOME caches under
+    /data/cmpe249-fa26/students/$USER/cache (home is 20 GB).
+
+================================================================
+6. REPAIRS  (test in this order — cheapest first)
+================================================================
+R1  Timeline-first prompting  (no training, do first)
+    Two passes. Pass 1: "List the events with timestamps, in
+    order, only what is visible." Pass 2: answer the causal
+    question using ONLY that timeline. Forces the model to
+    commit to an order before it explains a cause.
+R2  Detector evidence  (uses our Track B homework models)
+    Run YOLO11 + a tracker on the clip, extract a text
+    timeline: which vehicle appears, approaches, brakes /
+    changes speed, contacts which. Give that timeline to the
+    VLM as evidence alongside the frames. Grounds the causal
+    story in measured motion instead of vibes.
+R3  LoRA fine-tune  (STRETCH — only if R1/R2 are done)
+    Fine-tune the 3B model on the training split of our QA
+    set, including order-sensitive examples. Compare against
+    R1/R2 on the held-out clips. Never train and test on the
+    same clips.
+
+Success criterion, set in advance: a repair counts as working
+if causal QA accuracy rises AND the Order Sensitivity Score
+rises (the model becomes MORE hurt by shuffling — proof it is
+using time, not just getting luckier answers).
+
+================================================================
+7. METRICS
+================================================================
+- Causal QA accuracy (per question type: order/cause/time/actor)
+- Event-order accuracy: fraction of event pairs in the right
+  order (or Kendall tau on the full timeline)
+- Crash-time error: |predicted − actual| crash start, seconds
+- Hallucinated-cause rate: % of cause answers a human judge
+  marks "not visible in the video" (judge a sample, 2 people)
+- Order Sensitivity Score (P1) — our headline diagnostic number
+- Cost: seconds per clip and GPU memory per model, because
+  "compact" is part of the claim
+
+================================================================
+8. EXPERIMENTS
+================================================================
+E1  Baseline diagnosis: 2 models × 100 clips × 4 questions,
+    original input. Gives the failure profile per model.
+E2  Probes: same runs under P1–P5. Gives F1–F5 rates.
+E3  Repairs: baseline vs R1 vs R2 (vs R3 if done), same held-out
+    clips, same questions. The before/after table.
+E4  Generalisation: best setting from E3, re-run on the DoTA
+    subset. Does the repair travel to a different camera type?
+
+================================================================
+9. WORK SPLIT / PHASES  (adapt to the real deadline)
+================================================================
+Phase 1  Setup: HPC env, download CADP (+DoTA subset), sample
+         frames, run Qwen2.5-VL-7B on 5 clips end to end.
+Phase 2  Build the diagnostic set: label ~100 clips, write the
+         4 questions per clip, agree the cause category list.
+Phase 3  E1 + E2 (diagnosis). Write the failure taxonomy table
+         with real example outputs for each failure type.
+Phase 4  E3 (repairs R1, R2; R3 if time). Then E4.
+Phase 5  Report + slides + demo clips (2–3 videos where the
+         failure and the repair are visible side by side —
+         these demos carry a presentation).
+
+Risks and mitigations:
+- CADP download / access form delays → start with DoTA subset,
+  which is directly downloadable, swap roles if needed.
+- Labelling takes longer than expected → cut to 60 clips;
+  the probe design matters more than clip count.
+- VLM inference slow → 8 frames, batch clips, A100/H100 only.
+- Cause labels are subjective → fixed category list +
+  double-labelling 20%.
+
+================================================================
+10. WHAT MAKES THIS PROJECT STRONG
+================================================================
+- It is a diagnosis project, not "we ran a model on a dataset":
+  the probes produce findings even if the repairs only help a
+  little. A clean negative result (e.g. "R1 does not restore
+  order sensitivity") is still a result.
+- The shuffle/reverse test is simple, visual, and demo-able in
+  30 seconds in front of the class.
+- It connects the course: detection/tracking (R2) feeding
+  reasoning (VLM), on the professor's own HPC datasets.
+- Everything is scoped to compact models and ~100 clips, so it
+  is finishable in a course timeline.
+
+References to start from:
+- Shah et al., Accident Forecasting in CCTV Traffic Camera
+  Videos (CADP), arXiv:1809.05782.
+- Yao et al., DoTA: Detection of Traffic Anomaly dataset.
+- "Breaking Down Video LLM Benchmarks" (2025) — frame-shuffle
+  insensitivity of GPT-4o / Gemini / LLaVA-OneVision.
+- REVEAL stress tests for video-language models (2026) —
+  reversed scenes described as forward, language shortcuts.
+- Qwen2.5-VL technical report (model cards for 3B / 7B).
+
+================================================================
+11. DATA ACCESS UPDATE — Oct 22, 2026 (research pass)
+================================================================
+CADP (primary in section 4) — verdict: NO public download found.
+The paper's release channel is https://goo.gl/cqK2wE (Shah et al.,
+AVSS 2018); goo.gl was retired, so that link is dead and cannot
+be resolved. No mirror exists on Kaggle, Drive, or Baidu that a
+web search turns up. The first author's own repo
+(github.com/ankitshah009/CarCrash_forecasting_and_detection) ships
+a data/download_cadp.py, but it downloads from the author's
+private Google Drive via authenticated PyDrive — not public
+access. Practical path to CADP: email the authors for access
+(standard for gated datasets). Do NOT budget Phase 1 on a CADP
+download that may never arrive.
+
+Two verified-working alternatives, both public:
+
+A. AccidentBench (Gu et al., arXiv:2509.26636, Sep 2025) — the
+   STRONGEST fit for this project. ~2,000 videos + 19,000
+   human-annotated QA pairs probing exactly our failure types:
+   temporal, spatial, and intent/goal reasoning, with
+   easy/medium/hard splits. Land-space subset = traffic
+   accident scenarios (intersection collisions, urban/nighttime/
+   rural/snow/freeway). Public on Hugging Face:
+   huggingface.co/datasets/Open-Space-Reasoning/M4R
+   (git lfs clone works; page verified live Oct 22, 2026).
+   Code + lmms_eval harness at github.com/SafeRL-Lab/AccidentBench
+   includes ready qwen2_5_vl tasks (accelerate launch, batch 1,
+   max_pixels 12845056) — the same Qwen2.5-VL-7B/3B we plan to
+   run. Bonus: their leaderboard publishes Qwen2.5-VL-7B and 7B
+   scores per reasoning type, which gives us published baselines
+   to compare our diagnosis numbers against. The multiple-choice
+   format also cuts our labelling burden: we can run P1–P5
+   probes on their temporal-reasoning questions directly and use
+   their ground truth instead of labelling 100 clips from
+   scratch. Caveat: questions are multiple-choice, so open-ended
+   cause-hallucination (F3) needs our own prompts on top.
+
+B. DoTA (Yao et al., TPAMI 2022) — dashcam (ego-view), 4,677
+   videos with temporal + spatial + categorical annotation.
+   Public download confirmed in the official repo README
+   (github.com/MoonBlvd/Detection-of-Traffic-Anomaly): a Google
+   Drive folder of split zips (5x10GB + 5GB) for the 55GB
+   extracted set, annotations ship in the repo itself
+   (dataset/DoTA_annotations.zip). Good for the E4
+   generalisation check (moving camera vs fixed CCTV).
+
+Recommendation: start Phase 1 with AccidentBench land-space
+temporal-reasoning questions (public, zero access friction, our
+exact models already supported) and keep DoTA for E4. Treat CADP
+as optional: email the authors in parallel, use it only if they
+reply. Update section 4 and the Phase 1 line accordingly once
+the team agrees.
