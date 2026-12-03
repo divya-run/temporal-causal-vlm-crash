@@ -465,7 +465,8 @@ def write_tex(gen: Path, S, accs, blind, pairs, R):
     # Table 5: cost
     L = ["\\begin{tabular}{lcccc}", "\\toprule", "Condition & Tokens & Median s/q & Peak GB & Letter mass \\\\", "\\midrule"]
     for c, d in S["latency"].items():
-        L.append(f"{c.replace('_', '\\_')} & {d['tokens']:.0f} & {d['median_s']:.2f} & {d['peak_gb']:.1f} & {d['letter_mass']:.2f} \\\\")
+        cname = c.replace("_", r"\_")
+        L.append(f"{cname} & {d['tokens']:.0f} & {d['median_s']:.2f} & {d['peak_gb']:.1f} & {d['letter_mass']:.2f} \\\\")
     if not S["latency"]:
         L.append("\\multicolumn{5}{c}{-- (filled in by the E2 run) --} \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
