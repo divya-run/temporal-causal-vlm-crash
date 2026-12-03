@@ -32,3 +32,5 @@ venv/
 .vscode/
 .idea/
 *.log
+video/scenes/
+video/*.mp4
