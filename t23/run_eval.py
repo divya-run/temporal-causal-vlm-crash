@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -96,7 +97,11 @@ class QwenScorer:
             "No GPU. Colab: Runtime > Change runtime type > T4 GPU > Save, then Runtime > Restart and run all."
         )
         self.torch = torch
-        kw = dict(device_map="auto")
+        # whole model on the one GPU Slurm gave us; "auto" can spill to CPU when a shared node's GPU is busy
+        kw = dict(device_map={"": 0})
+        free, total = torch.cuda.mem_get_info(0)
+        print(f"GPU 0 of CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')}: "
+              f"{free / 1e9:.1f} of {total / 1e9:.1f} GB free", flush=True)
         if quant == "4bit":
             from transformers import BitsAndBytesConfig
             kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
