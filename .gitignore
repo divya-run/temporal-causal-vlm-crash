@@ -4,7 +4,7 @@ __pycache__/
 .ruff_cache/
 
 # Data (download with scripts/download_data.py; see README)
-data/
+data
 datasets/
 
 # Model weights / checkpoints
