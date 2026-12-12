@@ -43,7 +43,7 @@ Model: Qwen2.5-VL-3B-Instruct (4-bit NF4) and Qwen2.5-VL-7B-Instruct (bf16). Cos
 | Sec. V (E1 bugs, letter bias) | `results/results_e1.jsonl` (Dec 1 Colab run) | `python -m t23.analyze` → `results/summary.json` |
 | Clock overlay count (51/60) | `results/overlay_audit.json` (manual audit) | – |
 | All quoted numbers | – | `results/final_numbers.json` |
-| Job logs | `logs/t23-3b-179088.out`, `logs/t23-7b-179089.out` | `hpc/t23_3b.sbatch`, `hpc/t23_7b.sbatch` |
+| Job logs (incl. failed attempts) | `logs/` (see `logs/README.md`) | `hpc/t23_3b.sbatch`, `hpc/t23_7b.sbatch` |
 
 ## Repository layout
 
