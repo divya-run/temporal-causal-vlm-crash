@@ -1,0 +1,34 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [02:37<10:28, 157.10s/it]Fetching 5 files:  40%|████      | 2/5 [02:54<04:21, 87.22s/it] Fetching 5 files:  60%|██████    | 3/5 [03:05<02:03, 61.96s/it]Fetching 5 files:  80%|████████  | 4/5 [03:05<00:46, 46.49s/it]Fetching 5 files: 100%|██████████| 5/5 [03:06<00:00, 37.20s/it]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 252, in <module>
+    main()
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 202, in main
+    scorer = DryScorer() if a.dry_run else QwenScorer(a.model, a.quant)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 108, in __init__
+    self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(model_id, **kw).eval()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/transformers/modeling_utils.py", line 279, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/transformers/modeling_utils.py", line 4380, in from_pretrained
+    device_map = _get_device_map(model, device_map, max_memory, hf_quantizer, torch_dtype, keep_in_fp32_regex)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/transformers/modeling_utils.py", line 1288, in _get_device_map
+    max_memory = get_balanced_memory(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/accelerate/utils/modeling.py", line 954, in get_balanced_memory
+    max_memory = get_max_memory(max_memory)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/accelerate/utils/modeling.py", line 801, in get_max_memory
+    device_type, device_module = get_torch_accelerator_backend()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/accelerate/utils/imports.py", line 484, in get_torch_accelerator_backend
+    device = torch.accelerator.current_accelerator()
+             ^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/torch/__init__.py", line 2216, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute 'accelerator'

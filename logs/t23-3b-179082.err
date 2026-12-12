@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 254, in <module>
+    main()
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 204, in main
+    scorer = DryScorer() if a.dry_run else QwenScorer(a.model, a.quant)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 100, in __init__
+    free, total = torch.cuda.mem_get_info(0)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/torch/cuda/memory.py", line 685, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

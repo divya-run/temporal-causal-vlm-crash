@@ -1,0 +1,199 @@
+job 179088 on cs002.hpc.coe, started Thu Dec  3 01:58:57 AM PST 2026
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+CUDA_VISIBLE_DEVICES from Slurm: 0
+index, memory.used [MiB], utilization.gpu [%]
+0, 0 MiB, 100 %
+1, 0 MiB, 0 %
+2, 0 MiB, 0 %
+3, 0 MiB, 0 %
+using physical GPU 1
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind'] -> results/runs/Qwen2.5-VL-3B-Instruct-4bit
+GPU 0 of CUDA_VISIBLE_DEVICES=1: 42.0 of 42.4 GB free
+  orig4: 20 new, 11/20 correct, 0.24s/q
+  orig4: 40 new, 20/40 correct, 0.24s/q
+  orig4: 60 new, 29/60 correct, 0.24s/q
+  orig4: 80 new, 39/80 correct, 0.25s/q
+  orig4: 100 new, 47/100 correct, 0.24s/q
+  orig4: 120 new, 59/120 correct, 0.24s/q
+  orig4: 140 new, 70/140 correct, 0.24s/q
+  orig4: 160 new, 82/160 correct, 0.24s/q
+  orig4: 180 new, 93/180 correct, 0.24s/q
+orig4 done in 48s (180 new rows)
+  shuffle4: 20 new, 11/20 correct, 0.24s/q
+  shuffle4: 40 new, 22/40 correct, 0.24s/q
+  shuffle4: 60 new, 31/60 correct, 0.24s/q
+  shuffle4: 80 new, 41/80 correct, 0.24s/q
+  shuffle4: 100 new, 49/100 correct, 0.24s/q
+  shuffle4: 120 new, 60/120 correct, 0.24s/q
+  shuffle4: 140 new, 73/140 correct, 0.24s/q
+  shuffle4: 160 new, 85/160 correct, 0.24s/q
+  shuffle4: 180 new, 96/180 correct, 0.24s/q
+shuffle4 done in 44s (180 new rows)
+  reverse4: 20 new, 13/20 correct, 0.24s/q
+  reverse4: 40 new, 22/40 correct, 0.24s/q
+  reverse4: 60 new, 30/60 correct, 0.24s/q
+  reverse4: 80 new, 40/80 correct, 0.24s/q
+  reverse4: 100 new, 48/100 correct, 0.24s/q
+  reverse4: 120 new, 59/120 correct, 0.24s/q
+  reverse4: 140 new, 72/140 correct, 0.24s/q
+  reverse4: 160 new, 84/160 correct, 0.24s/q
+  reverse4: 180 new, 95/180 correct, 0.24s/q
+reverse4 done in 44s (180 new rows)
+  single1: 20 new, 9/20 correct, 0.11s/q
+  single1: 40 new, 18/40 correct, 0.11s/q
+  single1: 60 new, 28/60 correct, 0.11s/q
+  single1: 80 new, 37/80 correct, 0.11s/q
+  single1: 100 new, 48/100 correct, 0.11s/q
+  single1: 120 new, 57/120 correct, 0.11s/q
+  single1: 140 new, 67/140 correct, 0.11s/q
+  single1: 160 new, 79/160 correct, 0.11s/q
+  single1: 180 new, 91/180 correct, 0.11s/q
+single1 done in 21s (180 new rows)
+  blind: 20 new, 11/20 correct, 0.05s/q
+  blind: 40 new, 20/40 correct, 0.05s/q
+  blind: 60 new, 32/60 correct, 0.05s/q
+  blind: 80 new, 43/80 correct, 0.05s/q
+  blind: 100 new, 52/100 correct, 0.05s/q
+  blind: 120 new, 63/120 correct, 0.05s/q
+  blind: 140 new, 76/140 correct, 0.05s/q
+  blind: 160 new, 88/160 correct, 0.05s/q
+  blind: 180 new, 100/180 correct, 0.05s/q
+blind done in 9s (180 new rows)
+180 questions, conditions: ['orig2', 'orig8', 'shuffle8', 'relabel4', 'orig4_mask', 'shuffle4_mask'] -> results/runs/Qwen2.5-VL-3B-Instruct-4bit
+GPU 0 of CUDA_VISIBLE_DEVICES=1: 42.0 of 42.4 GB free
+  orig2: 20 new, 11/20 correct, 0.15s/q
+  orig2: 40 new, 23/40 correct, 0.15s/q
+  orig2: 60 new, 30/60 correct, 0.15s/q
+  orig2: 80 new, 40/80 correct, 0.15s/q
+  orig2: 100 new, 51/100 correct, 0.15s/q
+  orig2: 120 new, 60/120 correct, 0.15s/q
+  orig2: 140 new, 71/140 correct, 0.15s/q
+  orig2: 160 new, 84/160 correct, 0.15s/q
+  orig2: 180 new, 94/180 correct, 0.15s/q
+orig2 done in 31s (180 new rows)
+  orig8: 20 new, 13/20 correct, 0.47s/q
+  orig8: 40 new, 23/40 correct, 0.47s/q
+  orig8: 60 new, 29/60 correct, 0.47s/q
+  orig8: 80 new, 39/80 correct, 0.47s/q
+  orig8: 100 new, 49/100 correct, 0.47s/q
+  orig8: 120 new, 61/120 correct, 0.47s/q
+  orig8: 140 new, 73/140 correct, 0.47s/q
+  orig8: 160 new, 84/160 correct, 0.47s/q
+  orig8: 180 new, 95/180 correct, 0.47s/q
+orig8 done in 85s (180 new rows)
+  shuffle8: 20 new, 11/20 correct, 0.47s/q
+  shuffle8: 40 new, 20/40 correct, 0.47s/q
+  shuffle8: 60 new, 28/60 correct, 0.47s/q
+  shuffle8: 80 new, 38/80 correct, 0.47s/q
+  shuffle8: 100 new, 46/100 correct, 0.47s/q
+  shuffle8: 120 new, 58/120 correct, 0.47s/q
+  shuffle8: 140 new, 71/140 correct, 0.47s/q
+  shuffle8: 160 new, 84/160 correct, 0.47s/q
+  shuffle8: 180 new, 98/180 correct, 0.47s/q
+shuffle8 done in 85s (180 new rows)
+  relabel4: 20 new, 9/20 correct, 0.24s/q
+  relabel4: 40 new, 15/40 correct, 0.24s/q
+  relabel4: 60 new, 26/60 correct, 0.24s/q
+  relabel4: 80 new, 36/80 correct, 0.24s/q
+  relabel4: 100 new, 47/100 correct, 0.25s/q
+  relabel4: 120 new, 59/120 correct, 0.25s/q
+  relabel4: 140 new, 70/140 correct, 0.24s/q
+  relabel4: 160 new, 83/160 correct, 0.24s/q
+  relabel4: 180 new, 96/180 correct, 0.24s/q
+relabel4 done in 44s (180 new rows)
+  orig4_mask: 20 new, 13/20 correct, 0.24s/q
+  orig4_mask: 40 new, 21/40 correct, 0.24s/q
+  orig4_mask: 60 new, 31/60 correct, 0.24s/q
+  orig4_mask: 80 new, 41/80 correct, 0.25s/q
+  orig4_mask: 100 new, 49/100 correct, 0.25s/q
+  orig4_mask: 120 new, 60/120 correct, 0.25s/q
+  orig4_mask: 140 new, 71/140 correct, 0.25s/q
+  orig4_mask: 160 new, 83/160 correct, 0.24s/q
+  orig4_mask: 180 new, 93/180 correct, 0.24s/q
+orig4_mask done in 44s (180 new rows)
+  shuffle4_mask: 20 new, 12/20 correct, 0.24s/q
+  shuffle4_mask: 40 new, 21/40 correct, 0.24s/q
+  shuffle4_mask: 60 new, 30/60 correct, 0.24s/q
+  shuffle4_mask: 80 new, 40/80 correct, 0.25s/q
+  shuffle4_mask: 100 new, 49/100 correct, 0.24s/q
+  shuffle4_mask: 120 new, 60/120 correct, 0.25s/q
+  shuffle4_mask: 140 new, 71/140 correct, 0.24s/q
+  shuffle4_mask: 160 new, 82/160 correct, 0.24s/q
+  shuffle4_mask: 180 new, 92/180 correct, 0.24s/q
+shuffle4_mask done in 44s (180 new rows)
+180 questions, conditions: ['r1_orig4', 'r1_shuffle4', 'r2_orig4'] -> results/runs/Qwen2.5-VL-3B-Instruct-4bit
+GPU 0 of CUDA_VISIBLE_DEVICES=1: 42.0 of 42.4 GB free
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/data/cmpe249-fa26/students/020092735/cache/ultralytics/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt to 'yolo11n.pt': 100% ━━━━━━━━━━━━ 5.4MB 87.3MB/s 0.1s
+[31m[1mrequirements:[0m Ultralytics requirement ['lap>=0.5.12'] not found, attempting AutoUpdate...
+Collecting lap>=0.5.12
+  Downloading lap-0.5.14-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.7 kB)
+Requirement already satisfied: numpy>=1.21.6 in /data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages (from lap>=0.5.12) (2.5.4)
+Downloading lap-0.5.14-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 94.3 MB/s  0:00:00
+Installing collected packages: lap
+Successfully installed lap-0.5.14
+
+[31m[1mrequirements:[0m AutoUpdate success ✅ 1.8s
+WARNING ⚠️ [31m[1mrequirements:[0m [1mRestart runtime or rerun command for updates to take effect[0m
+
+  r1_orig4: 20 new, 9/20 correct, 4.00s/q
+  r1_orig4: 40 new, 18/40 correct, 4.04s/q
+  r1_orig4: 60 new, 25/60 correct, 5.73s/q
+  r1_orig4: 80 new, 34/80 correct, 4.03s/q
+  r1_orig4: 100 new, 44/100 correct, 4.07s/q
+  r1_orig4: 120 new, 54/120 correct, 5.74s/q
+  r1_orig4: 140 new, 66/140 correct, 4.02s/q
+  r1_orig4: 160 new, 78/160 correct, 4.05s/q
+  r1_orig4: 180 new, 88/180 correct, 5.73s/q
+r1_orig4 done in 887s (180 new rows)
+  r1_shuffle4: 20 new, 10/20 correct, 4.75s/q
+  r1_shuffle4: 40 new, 18/40 correct, 5.43s/q
+  r1_shuffle4: 60 new, 26/60 correct, 4.55s/q
+  r1_shuffle4: 80 new, 36/80 correct, 4.72s/q
+  r1_shuffle4: 100 new, 46/100 correct, 5.42s/q
+  r1_shuffle4: 120 new, 57/120 correct, 4.54s/q
+  r1_shuffle4: 140 new, 69/140 correct, 4.70s/q
+  r1_shuffle4: 160 new, 80/160 correct, 5.36s/q
+  r1_shuffle4: 180 new, 91/180 correct, 4.50s/q
+r1_shuffle4 done in 871s (180 new rows)
+  r2_orig4: 20 new, 10/20 correct, 0.26s/q
+  r2_orig4: 40 new, 19/40 correct, 0.25s/q
+  r2_orig4: 60 new, 28/60 correct, 0.26s/q
+  r2_orig4: 80 new, 38/80 correct, 0.26s/q
+  r2_orig4: 100 new, 48/100 correct, 0.25s/q
+  r2_orig4: 120 new, 58/120 correct, 0.26s/q
+  r2_orig4: 140 new, 69/140 correct, 0.26s/q
+  r2_orig4: 160 new, 76/160 correct, 0.25s/q
+  r2_orig4: 180 new, 84/180 correct, 0.26s/q
+r2_orig4 done in 46s (180 new rows)
+{
+ "e1_overall": 63,
+ "conds_present": {
+  "blind": 180,
+  "orig2": 180,
+  "orig4": 180,
+  "orig4_mask": 180,
+  "orig8": 180,
+  "r1_orig4": 180,
+  "r1_shuffle4": 180,
+  "r2_orig4": 180,
+  "relabel4": 180,
+  "reverse4": 180,
+  "shuffle4": 180,
+  "shuffle4_mask": 180,
+  "shuffle8": 180,
+  "single1": 180
+ },
+ "run_tag": "Qwen2.5-VL-3B-Instruct-4bit"
+}
+temporal  E1 28/60  always-A 20  prior 21  qprior 22  chance 0.33  p(E1 vs chance) 0.039  McNemar E1 vs best prior b=15 c=9 p=0.307
+spatial   E1 0/60  always-A 30  prior 32  qprior 32  chance 0.50  p(E1 vs chance) <0.001  McNemar E1 vs best prior b=0 c=32 p=<0.001
+intent    E1 35/60  always-A 20  prior 39  qprior 40  chance 0.33  p(E1 vs chance) <0.001  McNemar E1 vs best prior b=6 c=11 p=0.332
+finished Thu Dec  3 02:38:29 AM PST 2026

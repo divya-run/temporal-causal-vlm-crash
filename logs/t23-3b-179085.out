@@ -1,0 +1,7 @@
+job 179085 on cs002.hpc.coe, started Thu Dec  3 01:54:50 AM PST 2026
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind'] -> results/runs/Qwen2.5-VL-3B-Instruct-4bit
