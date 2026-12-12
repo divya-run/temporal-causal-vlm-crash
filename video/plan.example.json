@@ -1,0 +1,11 @@
+{
+  "takes": [
+    {"file": "video/takes/take1.mov", "start": 0.3, "broll": "b1_reveal", "broll_at": 7.0},
+    {"file": "video/takes/take2.mov", "start": 0.3, "broll": "b2_probes", "broll_at": 9.0},
+    {"file": "video/takes/take3.mov", "start": 0.3, "broll": "b3_two", "broll_at": 2.5},
+    {"file": "video/takes/take4.mov", "start": 0.3},
+    {"file": "video/takes/take5.mov", "start": 0.3}
+  ],
+  "end_card": "b4_end",
+  "output": "video/T23_final_video.mp4"
+}

@@ -1,23 +1,20 @@
-# 2-minute demo video
+# 2-minute video (course rule: <= 2:00, >= 1:00 of you on camera, your name on screen)
 
-`make_video.py` draws the 1:45 demo (1920x1080, 30 fps) from the real clip 000002 and the E1 numbers,
-one mp4 per scene, then joins them:
+1. Record five short takes of yourself (see the script below) and put them in `video/takes/`.
+2. Build the cutaway scenes (numbers come from `results/final_numbers.json`):
+   `T23_VIDEOS=data/M4R/land_space/short/videos python video/broll.py`
+3. Copy `video/plan.example.json` to `video/plan.json`, set trims and where each cutaway starts.
+4. `python video/assemble.py video/plan.json` -> `video/T23_final_video.mp4`.
+   It prints total length and seconds on camera, and stops if the video is over 120 s or under 62 s on camera.
 
-```bash
-python video/make_video.py            # writes video/scenes/*.mp4 and list.txt
-cd video/scenes && ffmpeg -f concat -safe 0 -i list.txt -c copy ../T23-demo-video.mp4
-```
+`make_video.py` is the earlier fully animated version (no presenter), kept for history.
 
-The video has on-screen captions and no sound. Optional voice-over, one line per scene (about 105 s):
+## On-camera script (about 100 s spoken)
 
-| Time | Scene | Say |
+| Take | Cutaway while you keep talking | Say |
 |---|---|---|
-| 0:00 | Dashcam clip | "Five seconds of dashcam video, ending in a crash. Can a small AI model explain what happened?" |
-| 0:09 | Question | "Qwen2.5-VL, three billion parameters, sees four frames and answers B. Correct. But did it actually watch?" |
-| 0:19 | Title | "I ran four tests on 180 crash questions to find out." |
-| 0:26 | Test 1 | "First, take the video away. A rule that only reads the question does as well as the model. No significant difference." |
-| 0:39 | Test 2 | "Second: its favourite answer is the letter A. Fifty-one of sixty. When the right answer isn't A, it gets eight of forty, worse than guessing." |
-| 0:53 | Test 3 | "Third, a zero out of sixty that was really two bugs: a prompt offering an option C that didn't exist, and a quick fix that mapped letters wrong." |
-| 1:07 | Test 4 | "Fourth, most clips print a clock on every frame, so shuffling frames doesn't hide the order. I added a masked control." |
-| 1:21 | Pipeline | "Everything runs from one notebook on a free GPU, with the success rule written down before any repair runs." |
-| 1:34 | Takeaway | "Before you trust an AI's crash explanation: it must beat a no-video baseline, and it must break when the video is scrambled." |
+| 1 | dashcam clip + B/B/B/B | "Hi, I'm Divya Rajasekar. This is five seconds of a real dashcam crash. I asked an AI model how many cars passed before the collision, and it got it right. Then I shuffled the frames, played them backwards, and finally took the video away completely. Same answer, every time." |
+| 2 | bar chart | "So my question was: when an AI answers a crash question correctly, did it actually watch the video? I tested two Qwen vision-language models, a 3B and a 7B, on 180 questions from the AccidentBench crash benchmark, changing one thing at a time: shuffled frames, reversed frames, one frame, or no video at all." |
+| 3 | "2 / 190" | "Scrambling the video barely changed anything. Out of 190 correct answers across both models, only two needed the frames in the right order. The small model did just as well with no video, and a simple rule that never looks at the video beat both models on intent questions." |
+| 4 | none | "I also tried two fixes: making the model write a timeline first, and giving it object-tracking data. Neither helped. And reading the raw outputs caught two bugs in my own evaluation, which taught me to check the data, not just the score." |
+| 5 | none, then end card | "The takeaway: before we trust an AI to explain a crash, it should do better with the video than without it, and get worse when the video is scrambled. My code and paper are on GitHub. Thanks for watching!" |
