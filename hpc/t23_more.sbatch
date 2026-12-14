@@ -25,6 +25,15 @@ source $BASE/t23/envx/bin/activate
 # compute nodes don't have it (job 186244). Remove them so models use plain PyTorch layers.
 pip uninstall -y -q kernels liger-kernel 2>/dev/null || true
 export USE_HUB_KERNELS=0 TORCHDYNAMO_DISABLE=1 TRANSFORMERS_NO_KERNELS=1
+# Backup: if anything still compiles Triton code, give gcc the Python 3.12 headers from a
+# standalone Python (python-build-standalone via uv); the system has no python3-devel.
+if [ ! -f /usr/include/python3.12/Python.h ]; then
+  pip install -q uv; export UV_PYTHON_INSTALL_DIR=$BASE/cache/uv-python
+  HDR=$(uv python find 3.12 --managed-python 2>/dev/null || (uv python install 3.12 -q && uv python find 3.12 --managed-python))
+  INC=$(dirname "$(dirname "$HDR")")/include/python3.12
+  [ -f "$INC/Python.h" ] && export CPATH="$INC${CPATH:+:$CPATH}" && echo "Python headers for Triton: $INC" \
+    || echo "WARNING: no Python headers found; Triton kernels will fail"
+fi
 python -c "import torch, transformers, importlib.util as u; print('torch', torch.__version__, '| transformers', transformers.__version__, '| kernels installed:', u.find_spec('kernels') is not None)"
 cd "$SLURM_SUBMIT_DIR"
 source hpc/pick_gpu.sh
