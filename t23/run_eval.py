@@ -160,7 +160,8 @@ class AutoScorer(QwenScorer):
         from transformers import AutoModelForImageTextToText, AutoProcessor
         assert torch.cuda.is_available(), "No GPU visible."
         self.torch = torch
-        kw = dict(device_map={"": 0})
+        # plain PyTorch attention; no Hub/Triton kernels (they need Python headers the cluster lacks)
+        kw = dict(device_map={"": 0}, attn_implementation="sdpa")
         if quant == "4bit":
             from transformers import BitsAndBytesConfig
             kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)

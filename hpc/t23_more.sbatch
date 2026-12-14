@@ -21,7 +21,11 @@ export http_proxy=http://172.16.1.2:3128 https_proxy=http://172.16.1.2:3128
 BASE=/data/cmpe249-fa26/students/$USER
 export HF_HOME=$BASE/cache/huggingface TORCH_HOME=$BASE/cache/torch
 source $BASE/t23/envx/bin/activate
-python -c "import torch, transformers; print('torch', torch.__version__, '| transformers', transformers.__version__)"
+# Optional fused kernels (Hub "kernels", Liger) compile Triton code, which needs Python.h; the
+# compute nodes don't have it (job 186244). Remove them so models use plain PyTorch layers.
+pip uninstall -y -q kernels liger-kernel 2>/dev/null || true
+export USE_HUB_KERNELS=0 TORCHDYNAMO_DISABLE=1 TRANSFORMERS_NO_KERNELS=1
+python -c "import torch, transformers, importlib.util as u; print('torch', torch.__version__, '| transformers', transformers.__version__, '| kernels installed:', u.find_spec('kernels') is not None)"
 cd "$SLURM_SUBMIT_DIR"
 source hpc/pick_gpu.sh
 for m in "${MODELS[@]}"; do
