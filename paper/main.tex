@@ -11,6 +11,9 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{microtype}
+\usepackage{etoolbox}
+% hyphen instead of the IEEEtran em dash after "Abstract"
+\makeatletter\patchcmd{\abstract}{---}{~-~}{}{\errmessage{abstract dash patch failed}}\makeatother
 
 % ---- links: paste the video link here once it is uploaded ----
 \newcommand{\RepoURL}{https://github.com/divya-run/temporal-causal-vlm-crash}
@@ -25,9 +28,7 @@
 \Large Order Probes and Blind Baselines on Dashcam Accident Video}
 
 \author{\IEEEauthorblockN{Divya Rajasekar}
-\IEEEauthorblockA{MS Software Engineering, San Jos\'e State University\\
-CMPE 249 Intelligent Autonomous Systems, Fall 2026 (Team T23)\\
-Code: \href{\RepoURL}{\nolinkurl{github.com/divya-run/temporal-causal-vlm-crash}}}}
+\IEEEauthorblockA{San Jos\'e State University}}
 
 \maketitle
 
