@@ -1,0 +1,410 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [01:18<03:56, 78.85s/it]Fetching 4 files:  50%|█████     | 2/4 [02:04<01:58, 59.12s/it]Fetching 4 files:  75%|███████▌  | 3/4 [02:18<00:38, 38.80s/it]Fetching 4 files: 100%|██████████| 4/4 [02:18<00:00, 34.70s/it]
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<11:10,  1.12it/s]Loading weights:   0%|          | 2/750 [00:01<11:52,  1.05it/s]Loading weights:   1%|          | 5/750 [00:02<03:46,  3.29it/s]Loading weights:   1%|▏         | 11/750 [00:02<01:21,  9.02it/s]Loading weights:   2%|▏         | 16/750 [00:02<00:55, 13.13it/s]Loading weights:   3%|▎         | 22/750 [00:02<00:37, 19.36it/s]Loading weights:   3%|▎         | 26/750 [00:02<00:35, 20.64it/s]Loading weights:   4%|▍         | 32/750 [00:02<00:26, 27.21it/s]Loading weights:   5%|▍         | 37/750 [00:02<00:22, 31.40it/s]Loading weights:   6%|▌         | 42/750 [00:02<00:21, 32.62it/s]Loading weights:   6%|▋         | 48/750 [00:03<00:19, 36.24it/s]Loading weights:   7%|▋         | 53/750 [00:03<00:19, 35.46it/s]Loading weights:   8%|▊         | 59/750 [00:03<00:17, 38.59it/s]Loading weights:   9%|▊         | 64/750 [00:03<00:17, 38.19it/s]Loading weights:   9%|▉         | 70/750 [00:03<00:16, 40.68it/s]Loading weights:  10%|█         | 75/750 [00:03<00:18, 36.74it/s]Loading weights:  11%|█         | 81/750 [00:03<00:17, 38.87it/s]Loading weights:  11%|█▏        | 86/750 [00:04<00:18, 36.58it/s]Loading weights:  12%|█▏        | 92/750 [00:04<00:16, 39.64it/s]Loading weights:  13%|█▎        | 97/750 [00:04<00:17, 37.83it/s]Loading weights:  14%|█▎        | 103/750 [00:04<00:16, 40.22it/s]Loading weights:  14%|█▍        | 108/750 [00:04<00:17, 37.19it/s]Loading weights:  15%|█▌        | 114/750 [00:04<00:16, 38.93it/s]Loading weights:  16%|█▌        | 118/750 [00:04<00:18, 34.64it/s]Loading weights:  17%|█▋        | 125/750 [00:05<00:19, 32.73it/s]Loading weights:  17%|█▋        | 131/750 [00:05<00:17, 36.25it/s]Loading weights:  18%|█▊        | 135/750 [00:05<00:16, 36.25it/s]Loading weights:  19%|█▊        | 139/750 [00:05<00:18, 33.30it/s]Loading weights:  20%|█▉        | 147/750 [00:05<00:16, 35.65it/s]Loading weights:  20%|██        | 153/750 [00:05<00:15, 37.91it/s]Loading weights:  21%|██        | 159/750 [00:06<00:15, 38.69it/s]Loading weights:  22%|██▏       | 164/750 [00:06<00:14, 40.84it/s]Loading weights:  23%|██▎       | 169/750 [00:06<00:13, 42.67it/s]Loading weights:  23%|██▎       | 174/750 [00:06<00:14, 38.69it/s]Loading weights:  24%|██▍       | 180/750 [00:06<00:13, 41.48it/s]Loading weights:  25%|██▍       | 185/750 [00:06<00:15, 37.30it/s]Loading weights:  25%|██▌       | 191/750 [00:06<00:14, 39.02it/s]Loading weights:  26%|██▌       | 196/750 [00:06<00:14, 37.41it/s]Loading weights:  27%|██▋       | 201/750 [00:07<00:14, 37.37it/s]Loading weights:  27%|██▋       | 205/750 [00:07<00:16, 33.61it/s]Loading weights:  28%|██▊       | 213/750 [00:07<00:13, 40.85it/s]Loading weights:  29%|██▉       | 218/750 [00:07<00:14, 37.72it/s]Loading weights:  30%|██▉       | 224/750 [00:07<00:13, 40.35it/s]Loading weights:  31%|███       | 229/750 [00:07<00:13, 37.72it/s]Loading weights:  31%|███▏      | 235/750 [00:07<00:13, 39.36it/s]Loading weights:  32%|███▏      | 239/750 [00:08<00:15, 33.39it/s]Loading weights:  33%|███▎      | 246/750 [00:08<00:13, 37.81it/s]Loading weights:  33%|███▎      | 250/750 [00:08<00:14, 34.19it/s]Loading weights:  34%|███▍      | 257/750 [00:08<00:12, 38.43it/s]Loading weights:  35%|███▍      | 261/750 [00:08<00:14, 34.46it/s]Loading weights:  36%|███▌      | 268/750 [00:08<00:11, 40.42it/s]Loading weights:  36%|███▋      | 273/750 [00:09<00:13, 36.02it/s]Loading weights:  37%|███▋      | 279/750 [00:09<00:12, 38.19it/s]Loading weights:  38%|███▊      | 283/750 [00:09<00:13, 35.31it/s]Loading weights:  39%|███▊      | 290/750 [00:09<00:11, 41.08it/s]Loading weights:  39%|███▉      | 295/750 [00:09<00:12, 37.84it/s]Loading weights:  40%|████      | 301/750 [00:09<00:11, 40.81it/s]Loading weights:  41%|████      | 306/750 [00:09<00:11, 38.47it/s]Loading weights:  42%|████▏     | 312/750 [00:10<00:10, 41.53it/s]Loading weights:  42%|████▏     | 317/750 [00:10<00:11, 38.74it/s]Loading weights:  43%|████▎     | 323/750 [00:10<00:10, 40.83it/s]Loading weights:  44%|████▎     | 328/750 [00:10<00:11, 37.36it/s]Loading weights:  45%|████▍     | 334/750 [00:10<00:10, 40.09it/s]Loading weights:  45%|████▌     | 339/750 [00:10<00:11, 37.07it/s]Loading weights:  46%|████▌     | 345/750 [00:10<00:10, 39.01it/s]Loading weights:  47%|████▋     | 349/750 [00:11<00:11, 34.17it/s]Loading weights:  47%|████▋     | 356/750 [00:11<00:09, 39.47it/s]Loading weights:  48%|████▊     | 361/750 [00:11<00:10, 37.55it/s]Loading weights:  49%|████▉     | 367/750 [00:11<00:09, 40.17it/s]Loading weights:  50%|████▉     | 372/750 [00:11<00:10, 35.43it/s]Loading weights:  50%|█████     | 378/750 [00:11<00:09, 38.69it/s]Loading weights:  51%|█████     | 383/750 [00:11<00:10, 36.33it/s]Loading weights:  52%|█████▏    | 389/750 [00:12<00:09, 38.43it/s]Loading weights:  52%|█████▏    | 393/750 [00:12<00:11, 32.28it/s]Loading weights:  55%|█████▌    | 415/750 [00:12<00:04, 71.68it/s]Loading weights:  63%|██████▎   | 474/750 [00:12<00:01, 191.34it/s]Loading weights:  70%|██████▉   | 523/750 [00:12<00:00, 265.49it/s]Loading weights:  77%|███████▋  | 576/750 [00:12<00:00, 334.64it/s]Loading weights:  83%|████████▎ | 621/750 [00:12<00:00, 365.62it/s]Loading weights:  89%|████████▉ | 671/750 [00:12<00:00, 397.42it/s]Loading weights:  97%|█████████▋| 725/750 [00:12<00:00, 418.89it/s]Loading weights: 100%|██████████| 750/750 [00:13<00:00, 56.74it/s] 
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00, 29.37it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 10.10it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 10.90it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 19.95it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  6.87it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  7.27it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  14%|█▍        | 3/21 [00:00<00:00, 29.57it/s]Fetching 21 files:  62%|██████▏   | 13/21 [00:00<00:00, 70.15it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 71.34it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2315.70it/s]
+/tmp/tmpsj4wza_y/cuda_utils.c:7:10: fatal error: Python.h: No such file or directory
+    7 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 307, in <module>
+    main()
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 286, in main
+    probs, top1, mass, n_tok = scorer.score(imgs, prompt, q.letters)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 190, in score
+    logits = self.model(**inputs).logits[0, -1].float()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1342, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1229, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 810, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 576, in forward
+    hidden_states = self.input_layernorm(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/layers.py", line 23, in forward
+    return LigerRMSNormFunction.apply(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/autograd/function.py", line 596, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/utils.py", line 65, in wrapper
+    return fn(ctx, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/rms_norm.py", line 624, in forward
+    Y, X, RSTD, BLOCK_SIZE, num_warps, casting_mode = rms_norm_forward(X, W, eps, offset, casting_mode, row_mode)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/rms_norm.py", line 446, in rms_norm_forward
+    _rms_norm_forward_kernel[(n_rows,)](
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/jit.py", line 700, in run
+    device = driver.active.get_current_device()
+             ^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 28, in active
+    self._active = self.default
+                   ^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 22, in default
+    self._default = _create_driver()
+                    ^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 10, in _create_driver
+    return active_drivers[0]()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 720, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 62, in __init__
+    mod = compile_module_from_src(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/build.py", line 93, in compile_module_from_src
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/build.py", line 48, in _build
+    subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+  File "/usr/lib64/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmpsj4wza_y/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmpsj4wza_y/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L/fs/atipa/data/cmpe249-fa26/students/020092735/t23/envx/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/fs/atipa/data/cmpe249-fa26/students/020092735/t23/envx/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmpsj4wza_y', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:28<01:25, 28.64s/it]Fetching 4 files:  50%|█████     | 2/4 [01:49<01:58, 59.17s/it]Fetching 4 files:  75%|███████▌  | 3/4 [02:00<00:37, 37.21s/it]Fetching 4 files: 100%|██████████| 4/4 [02:00<00:00, 30.07s/it]
+Loading weights:   0%|          | 0/781 [00:00<?, ?it/s]Loading weights:   0%|          | 1/781 [00:00<10:52,  1.20it/s]Loading weights:   0%|          | 2/781 [00:01<11:13,  1.16it/s]Loading weights:   1%|          | 5/781 [00:01<03:47,  3.41it/s]Loading weights:   1%|          | 6/781 [00:02<03:16,  3.95it/s]Loading weights:   2%|▏         | 16/781 [00:02<00:50, 15.05it/s]Loading weights:   2%|▏         | 19/781 [00:02<00:51, 14.82it/s]Loading weights:   4%|▎         | 28/781 [00:02<00:30, 24.53it/s]Loading weights:   4%|▍         | 32/781 [00:02<00:32, 23.13it/s]Loading weights:   5%|▌         | 40/781 [00:03<00:27, 26.66it/s]Loading weights:   6%|▌         | 44/781 [00:03<00:25, 28.54it/s]Loading weights:   7%|▋         | 52/781 [00:03<00:24, 30.18it/s]Loading weights:   7%|▋         | 56/781 [00:03<00:22, 31.73it/s]Loading weights:   8%|▊         | 64/781 [00:03<00:18, 38.08it/s]Loading weights:   9%|▉         | 69/781 [00:03<00:21, 32.92it/s]Loading weights:  10%|▉         | 76/781 [00:03<00:18, 37.19it/s]Loading weights:  10%|█         | 81/781 [00:04<00:21, 31.87it/s]Loading weights:  11%|█▏        | 88/781 [00:04<00:19, 36.34it/s]Loading weights:  12%|█▏        | 92/781 [00:04<00:22, 30.93it/s]Loading weights:  13%|█▎        | 100/781 [00:04<00:18, 37.23it/s]Loading weights:  13%|█▎        | 105/781 [00:04<00:20, 32.34it/s]Loading weights:  14%|█▍        | 112/781 [00:05<00:18, 36.87it/s]Loading weights:  15%|█▍        | 116/781 [00:05<00:21, 30.80it/s]Loading weights:  16%|█▌        | 124/781 [00:05<00:21, 30.89it/s]Loading weights:  16%|█▋        | 128/781 [00:05<00:20, 32.10it/s]Loading weights:  17%|█▋        | 134/781 [00:05<00:18, 34.26it/s]Loading weights:  18%|█▊        | 138/781 [00:05<00:22, 28.91it/s]Loading weights:  19%|█▉        | 148/781 [00:06<00:20, 30.81it/s]Loading weights:  19%|█▉        | 152/781 [00:06<00:20, 31.35it/s]Loading weights:  20%|██        | 160/781 [00:06<00:16, 37.28it/s]Loading weights:  21%|██        | 164/781 [00:06<00:20, 30.75it/s]Loading weights:  22%|██▏       | 170/781 [00:06<00:18, 33.35it/s]Loading weights:  22%|██▏       | 174/781 [00:07<00:21, 28.60it/s]Loading weights:  24%|██▎       | 184/781 [00:07<00:16, 36.65it/s]Loading weights:  24%|██▍       | 188/781 [00:07<00:19, 30.41it/s]Loading weights:  25%|██▍       | 195/781 [00:07<00:20, 28.56it/s]Loading weights:  25%|██▌       | 199/781 [00:07<00:20, 28.66it/s]Loading weights:  27%|██▋       | 208/781 [00:08<00:15, 36.50it/s]Loading weights:  27%|██▋       | 212/781 [00:08<00:18, 31.15it/s]Loading weights:  28%|██▊       | 220/781 [00:08<00:15, 37.03it/s]Loading weights:  29%|██▊       | 224/781 [00:08<00:18, 30.81it/s]Loading weights:  30%|██▉       | 232/781 [00:08<00:17, 30.65it/s]Loading weights:  30%|███       | 236/781 [00:08<00:17, 31.02it/s]Loading weights:  31%|███       | 244/781 [00:09<00:14, 37.51it/s]Loading weights:  32%|███▏      | 248/781 [00:09<00:17, 30.95it/s]Loading weights:  33%|███▎      | 256/781 [00:09<00:17, 30.80it/s]Loading weights:  33%|███▎      | 260/781 [00:09<00:17, 30.58it/s]Loading weights:  34%|███▍      | 268/781 [00:09<00:13, 36.68it/s]Loading weights:  35%|███▍      | 272/781 [00:10<00:16, 30.50it/s]Loading weights:  36%|███▌      | 280/781 [00:10<00:13, 37.00it/s]Loading weights:  36%|███▋      | 284/781 [00:10<00:16, 30.45it/s]Loading weights:  37%|███▋      | 290/781 [00:10<00:14, 33.49it/s]Loading weights:  38%|███▊      | 294/781 [00:10<00:17, 27.82it/s]Loading weights:  39%|███▉      | 304/781 [00:10<00:12, 37.66it/s]Loading weights:  40%|███▉      | 309/781 [00:11<00:14, 32.47it/s]Loading weights:  40%|████      | 314/781 [00:11<00:14, 32.41it/s]Loading weights:  41%|████      | 318/781 [00:11<00:17, 26.64it/s]Loading weights:  42%|████▏     | 328/781 [00:11<00:12, 36.70it/s]Loading weights:  43%|████▎     | 333/781 [00:11<00:14, 31.93it/s]Loading weights:  47%|████▋     | 365/781 [00:12<00:04, 83.65it/s]Loading weights:  58%|█████▊    | 455/781 [00:12<00:01, 249.63it/s]Loading weights:  67%|██████▋   | 525/781 [00:12<00:00, 340.88it/s]Loading weights:  79%|███████▉  | 620/781 [00:12<00:00, 483.27it/s]Loading weights:  91%|█████████ | 712/781 [00:12<00:00, 593.67it/s]Loading weights: 100%|██████████| 781/781 [00:12<00:00, 62.31it/s] 
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1982.07it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2028.19it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1584.85it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2330.29it/s]
+/tmp/tmp8vodybj2/cuda_utils.c:7:10: fatal error: Python.h: No such file or directory
+    7 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 307, in <module>
+    main()
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 286, in main
+    probs, top1, mass, n_tok = scorer.score(imgs, prompt, q.letters)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 190, in score
+    logits = self.model(**inputs).logits[0, -1].float()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/internvl/modeling_internvl.py", line 797, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/internvl/modeling_internvl.py", line 652, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 382, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 274, in forward
+    hidden_states = self.input_layernorm(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/layers.py", line 23, in forward
+    return LigerRMSNormFunction.apply(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/autograd/function.py", line 596, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/utils.py", line 65, in wrapper
+    return fn(ctx, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/rms_norm.py", line 624, in forward
+    Y, X, RSTD, BLOCK_SIZE, num_warps, casting_mode = rms_norm_forward(X, W, eps, offset, casting_mode, row_mode)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/rms_norm.py", line 446, in rms_norm_forward
+    _rms_norm_forward_kernel[(n_rows,)](
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/jit.py", line 700, in run
+    device = driver.active.get_current_device()
+             ^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 28, in active
+    self._active = self.default
+                   ^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 22, in default
+    self._default = _create_driver()
+                    ^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 10, in _create_driver
+    return active_drivers[0]()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 720, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 62, in __init__
+    mod = compile_module_from_src(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/build.py", line 93, in compile_module_from_src
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/build.py", line 48, in _build
+    subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+  File "/usr/lib64/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmp8vodybj2/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp8vodybj2/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L/fs/atipa/data/cmpe249-fa26/students/020092735/t23/envx/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/fs/atipa/data/cmpe249-fa26/students/020092735/t23/envx/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp8vodybj2', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:38<01:54, 38.30s/it]Fetching 4 files:  50%|█████     | 2/4 [01:53<01:59, 59.98s/it]Fetching 4 files:  75%|███████▌  | 3/4 [02:21<00:45, 45.53s/it]Fetching 4 files: 100%|██████████| 4/4 [02:25<00:00, 28.96s/it]Fetching 4 files: 100%|██████████| 4/4 [02:25<00:00, 36.34s/it]
+Loading weights:   0%|          | 0/765 [00:00<?, ?it/s]Loading weights:   0%|          | 2/765 [00:01<07:05,  1.79it/s]Loading weights:   0%|          | 3/765 [00:01<04:43,  2.69it/s]Loading weights:   5%|▌         | 41/765 [00:01<00:14, 49.00it/s]Loading weights:   7%|▋         | 53/765 [00:01<00:12, 55.31it/s]Loading weights:   9%|▊         | 66/765 [00:01<00:12, 57.55it/s]Loading weights:  10%|█         | 78/765 [00:01<00:10, 67.53it/s]Loading weights:  12%|█▏        | 89/765 [00:02<00:10, 64.28it/s]Loading weights:  13%|█▎        | 102/765 [00:02<00:10, 62.50it/s]Loading weights:  15%|█▌        | 115/765 [00:02<00:09, 71.54it/s]Loading weights:  16%|█▋        | 125/765 [00:02<00:08, 76.32it/s]Loading weights:  18%|█▊        | 137/765 [00:02<00:08, 75.22it/s]Loading weights:  19%|█▉        | 149/765 [00:02<00:08, 70.45it/s]Loading weights:  21%|██        | 161/765 [00:02<00:07, 78.68it/s]Loading weights:  22%|██▏       | 170/765 [00:03<00:07, 78.21it/s]Loading weights:  23%|██▎       | 179/765 [00:03<00:07, 77.17it/s]Loading weights:  25%|██▍       | 188/765 [00:03<00:08, 66.81it/s]Loading weights:  26%|██▌       | 197/765 [00:03<00:08, 70.51it/s]Loading weights:  27%|██▋       | 209/765 [00:03<00:08, 62.05it/s]Loading weights:  29%|██▉       | 223/765 [00:03<00:07, 71.97it/s]Loading weights:  31%|███       | 234/765 [00:04<00:06, 79.41it/s]Loading weights:  32%|███▏      | 245/765 [00:04<00:06, 78.41it/s]Loading weights:  34%|███▎      | 257/765 [00:04<00:06, 78.31it/s]Loading weights:  35%|███▌      | 270/765 [00:04<00:06, 70.83it/s]Loading weights:  38%|███▊      | 289/765 [00:04<00:05, 93.40it/s]Loading weights:  39%|███▉      | 300/765 [00:04<00:05, 79.76it/s]Loading weights:  41%|████      | 310/765 [00:04<00:06, 75.20it/s]Loading weights:  42%|████▏     | 319/765 [00:05<00:06, 68.95it/s]Loading weights:  45%|████▍     | 344/765 [00:05<00:04, 104.18it/s]Loading weights:  57%|█████▋    | 433/765 [00:05<00:01, 280.79it/s]Loading weights:  69%|██████▉   | 529/765 [00:05<00:00, 433.24it/s]Loading weights:  82%|████████▏ | 625/765 [00:05<00:00, 562.72it/s]Loading weights:  94%|█████████▍| 721/765 [00:05<00:00, 661.93it/s]Loading weights: 100%|██████████| 765/765 [00:05<00:00, 133.82it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2062.86it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2259.86it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2208.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2352.22it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2267.42it/s]
+/tmp/tmpdjsolxbs/cuda_utils.c:7:10: fatal error: Python.h: No such file or directory
+    7 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 307, in <module>
+    main()
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 286, in main
+    probs, top1, mass, n_tok = scorer.score(imgs, prompt, q.letters)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/t23x/t23/run_eval.py", line 190, in score
+    logits = self.model(**inputs).logits[0, -1].float()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/llava_onevision/modeling_llava_onevision.py", line 706, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/llava_onevision/modeling_llava_onevision.py", line 504, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 382, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 274, in forward
+    hidden_states = self.input_layernorm(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/layers.py", line 23, in forward
+    return LigerRMSNormFunction.apply(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/torch/autograd/function.py", line 596, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/utils.py", line 65, in wrapper
+    return fn(ctx, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/rms_norm.py", line 624, in forward
+    Y, X, RSTD, BLOCK_SIZE, num_warps, casting_mode = rms_norm_forward(X, W, eps, offset, casting_mode, row_mode)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/41273ae11c72ca4b34262dfb68e8289e9f3b885e/build/torch-cuda/rms_norm.py", line 446, in rms_norm_forward
+    _rms_norm_forward_kernel[(n_rows,)](
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/jit.py", line 700, in run
+    device = driver.active.get_current_device()
+             ^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 28, in active
+    self._active = self.default
+                   ^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 22, in default
+    self._default = _create_driver()
+                    ^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/driver.py", line 10, in _create_driver
+    return active_drivers[0]()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 720, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 62, in __init__
+    mod = compile_module_from_src(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/build.py", line 93, in compile_module_from_src
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/envx/lib64/python3.12/site-packages/triton/runtime/build.py", line 48, in _build
+    subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+  File "/usr/lib64/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmpdjsolxbs/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmpdjsolxbs/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L/fs/atipa/data/cmpe249-fa26/students/020092735/t23/envx/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/fs/atipa/data/cmpe249-fa26/students/020092735/t23/envx/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmpdjsolxbs', '-I/usr/include/python3.12']' returned non-zero exit status 1.

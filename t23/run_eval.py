@@ -147,6 +147,55 @@ class QwenScorer:
         return self.processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
 
 
+class AutoScorer(QwenScorer):
+    """Any Hugging Face image-text-to-text model (Qwen3-VL, InternVL3-hf, LLaVA-OneVision...).
+
+    Same prompt, frames and scoring rule as QwenScorer; letters "A" and " A" are pooled because
+    some tokenizers emit the answer letter with a leading space. Needs a recent transformers
+    (>= 4.57 for Qwen3-VL); the course runs used QwenScorer with transformers 4.51.3.
+    """
+
+    def __init__(self, model_id: str, quant: str = "bf16"):
+        import torch
+        from transformers import AutoModelForImageTextToText, AutoProcessor
+        assert torch.cuda.is_available(), "No GPU visible."
+        self.torch = torch
+        # plain PyTorch attention; no Hub/Triton kernels (they need Python headers the cluster lacks)
+        kw = dict(device_map={"": 0}, attn_implementation="sdpa")
+        if quant == "4bit":
+            from transformers import BitsAndBytesConfig
+            kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
+        else:
+            kw["dtype"] = torch.bfloat16 if quant == "bf16" else torch.float16
+        self.processor = AutoProcessor.from_pretrained(model_id)
+        self.model = AutoModelForImageTextToText.from_pretrained(model_id, **kw).eval()
+        tok = self.processor.tokenizer
+        self.letter_ids = {}
+        for L in "ABCDEFGH":
+            ids = {tok.encode(f, add_special_tokens=False)[0] for f in (L, " " + L)
+                   if len(tok.encode(f, add_special_tokens=False)) == 1}
+            assert ids, (L, "has no single-token form")
+            self.letter_ids[L] = sorted(ids)
+        self.gpu = torch.cuda.get_device_name(0)
+
+    def _inputs(self, images, text):
+        inputs = super()._inputs(images, text)
+        if "pixel_values" in inputs:
+            inputs["pixel_values"] = inputs["pixel_values"].to(self.model.dtype)
+        return inputs
+
+    def score(self, images, text, letters):
+        torch = self.torch
+        inputs = self._inputs(images, text)
+        with torch.no_grad():
+            logits = self.model(**inputs).logits[0, -1].float()
+        logp = torch.log_softmax(logits, -1)
+        per = torch.stack([torch.logsumexp(logp[self.letter_ids[L]], 0) for L in letters])
+        top1 = self.processor.tokenizer.decode([int(logits.argmax())])
+        return (dict(zip(letters, torch.softmax(per, 0).tolist())), top1, float(per.exp().sum()),
+                int(inputs["input_ids"].shape[1]))
+
+
 class DryScorer:
     """Fake model for testing the pipeline without a GPU (`--dry-run`). Never use its numbers."""
 
@@ -187,6 +236,8 @@ def main(argv=None):
     ap.add_argument("--conds", default="core")
     ap.add_argument("--model", default="Qwen/Qwen2.5-VL-3B-Instruct")
     ap.add_argument("--quant", default="4bit", choices=["4bit", "fp16", "bf16"])
+    ap.add_argument("--arch", default="qwen25", choices=["qwen25", "auto"],
+                    help="qwen25: Qwen2.5-VL class (course runs); auto: any HF image-text-to-text model")
     ap.add_argument("--n-clips", type=int, default=60)
     ap.add_argument("--seed", type=int, default=249)
     ap.add_argument("--out", default="results/runs")
@@ -204,7 +255,7 @@ def main(argv=None):
     print(f"{len(qs)} questions, conditions: {conds} -> {out_dir}", flush=True)
 
     frames = FrameCache(a.video_dir)
-    scorer = DryScorer() if a.dry_run else QwenScorer(a.model, a.quant)
+    scorer = DryScorer() if a.dry_run else (AutoScorer if a.arch == "auto" else QwenScorer)(a.model, a.quant)
     torch = scorer.torch
     evidence = {}
     if any(CONDITIONS[c].get("repair") == "detector" for c in conds) and not a.dry_run:

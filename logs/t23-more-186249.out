@@ -1,0 +1,310 @@
+job 186249 on cs002.hpc.coe, started Sun Dec 13 06:02:33 PM PST 2026
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+WARNING: no Python headers found; Triton kernels will fail
+torch 2.11.0+cu128 | transformers 5.27.1 | kernels installed: False
+CUDA_VISIBLE_DEVICES from Slurm: 0
+index, memory.used [MiB], utilization.gpu [%]
+0, 0 MiB, 100 %
+1, 0 MiB, 0 %
+2, 0 MiB, 0 %
+3, 0 MiB, 0 %
+using physical GPU 1
+=== Qwen/Qwen3-VL-8B-Instruct Sun Dec 13 06:02:47 PM PST 2026
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind', 'relabel4', 'orig4_mask', 'shuffle4_mask'] -> results/runs/Qwen3-VL-8B-Instruct-bf16
+  orig4: 20 new, 12/20 correct, 0.11s/q
+  orig4: 40 new, 22/40 correct, 0.11s/q
+  orig4: 60 new, 31/60 correct, 0.11s/q
+  orig4: 80 new, 43/80 correct, 0.11s/q
+  orig4: 100 new, 54/100 correct, 0.11s/q
+  orig4: 120 new, 65/120 correct, 0.11s/q
+  orig4: 140 new, 78/140 correct, 0.11s/q
+  orig4: 160 new, 90/160 correct, 0.11s/q
+  orig4: 180 new, 103/180 correct, 0.11s/q
+orig4 done in 26s (180 new rows)
+  shuffle4: 20 new, 12/20 correct, 0.11s/q
+  shuffle4: 40 new, 22/40 correct, 0.11s/q
+  shuffle4: 60 new, 30/60 correct, 0.11s/q
+  shuffle4: 80 new, 41/80 correct, 0.11s/q
+  shuffle4: 100 new, 52/100 correct, 0.11s/q
+  shuffle4: 120 new, 63/120 correct, 0.11s/q
+  shuffle4: 140 new, 76/140 correct, 0.11s/q
+  shuffle4: 160 new, 87/160 correct, 0.11s/q
+  shuffle4: 180 new, 100/180 correct, 0.11s/q
+shuffle4 done in 20s (180 new rows)
+  reverse4: 20 new, 12/20 correct, 0.11s/q
+  reverse4: 40 new, 22/40 correct, 0.11s/q
+  reverse4: 60 new, 32/60 correct, 0.11s/q
+  reverse4: 80 new, 43/80 correct, 0.11s/q
+  reverse4: 100 new, 55/100 correct, 0.11s/q
+  reverse4: 120 new, 65/120 correct, 0.11s/q
+  reverse4: 140 new, 78/140 correct, 0.11s/q
+  reverse4: 160 new, 89/160 correct, 0.11s/q
+  reverse4: 180 new, 102/180 correct, 0.11s/q
+reverse4 done in 20s (180 new rows)
+  single1: 20 new, 12/20 correct, 0.06s/q
+  single1: 40 new, 22/40 correct, 0.06s/q
+  single1: 60 new, 33/60 correct, 0.06s/q
+  single1: 80 new, 45/80 correct, 0.06s/q
+  single1: 100 new, 54/100 correct, 0.06s/q
+  single1: 120 new, 62/120 correct, 0.06s/q
+  single1: 140 new, 75/140 correct, 0.06s/q
+  single1: 160 new, 85/160 correct, 0.06s/q
+  single1: 180 new, 98/180 correct, 0.06s/q
+single1 done in 10s (180 new rows)
+  blind: 20 new, 10/20 correct, 0.03s/q
+  blind: 40 new, 20/40 correct, 0.03s/q
+  blind: 60 new, 30/60 correct, 0.03s/q
+  blind: 80 new, 40/80 correct, 0.03s/q
+  blind: 100 new, 50/100 correct, 0.03s/q
+  blind: 120 new, 60/120 correct, 0.03s/q
+  blind: 140 new, 70/140 correct, 0.03s/q
+  blind: 160 new, 78/160 correct, 0.03s/q
+  blind: 180 new, 91/180 correct, 0.03s/q
+blind done in 6s (180 new rows)
+  relabel4: 20 new, 13/20 correct, 0.11s/q
+  relabel4: 40 new, 22/40 correct, 0.11s/q
+  relabel4: 60 new, 32/60 correct, 0.11s/q
+  relabel4: 80 new, 41/80 correct, 0.11s/q
+  relabel4: 100 new, 48/100 correct, 0.11s/q
+  relabel4: 120 new, 59/120 correct, 0.11s/q
+  relabel4: 140 new, 73/140 correct, 0.11s/q
+  relabel4: 160 new, 85/160 correct, 0.11s/q
+  relabel4: 180 new, 98/180 correct, 0.11s/q
+relabel4 done in 20s (180 new rows)
+  orig4_mask: 20 new, 12/20 correct, 0.11s/q
+  orig4_mask: 40 new, 22/40 correct, 0.11s/q
+  orig4_mask: 60 new, 33/60 correct, 0.11s/q
+  orig4_mask: 80 new, 44/80 correct, 0.11s/q
+  orig4_mask: 100 new, 55/100 correct, 0.11s/q
+  orig4_mask: 120 new, 66/120 correct, 0.11s/q
+  orig4_mask: 140 new, 79/140 correct, 0.11s/q
+  orig4_mask: 160 new, 88/160 correct, 0.11s/q
+  orig4_mask: 180 new, 101/180 correct, 0.11s/q
+orig4_mask done in 20s (180 new rows)
+  shuffle4_mask: 20 new, 11/20 correct, 0.11s/q
+  shuffle4_mask: 40 new, 20/40 correct, 0.11s/q
+  shuffle4_mask: 60 new, 29/60 correct, 0.11s/q
+  shuffle4_mask: 80 new, 41/80 correct, 0.11s/q
+  shuffle4_mask: 100 new, 52/100 correct, 0.11s/q
+  shuffle4_mask: 120 new, 62/120 correct, 0.11s/q
+  shuffle4_mask: 140 new, 75/140 correct, 0.11s/q
+  shuffle4_mask: 160 new, 85/160 correct, 0.11s/q
+  shuffle4_mask: 180 new, 98/180 correct, 0.11s/q
+shuffle4_mask done in 20s (180 new rows)
+=== OpenGVLab/InternVL3-8B-hf Sun Dec 13 06:05:18 PM PST 2026
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind', 'relabel4', 'orig4_mask', 'shuffle4_mask'] -> results/runs/InternVL3-8B-hf-bf16
+  orig4: 20 new, 9/20 correct, 0.40s/q
+  orig4: 40 new, 19/40 correct, 0.40s/q
+  orig4: 60 new, 30/60 correct, 0.40s/q
+  orig4: 80 new, 39/80 correct, 0.41s/q
+  orig4: 100 new, 47/100 correct, 0.41s/q
+  orig4: 120 new, 59/120 correct, 0.41s/q
+  orig4: 140 new, 71/140 correct, 0.41s/q
+  orig4: 160 new, 82/160 correct, 0.41s/q
+  orig4: 180 new, 96/180 correct, 0.41s/q
+orig4 done in 78s (180 new rows)
+  shuffle4: 20 new, 10/20 correct, 0.41s/q
+  shuffle4: 40 new, 20/40 correct, 0.41s/q
+  shuffle4: 60 new, 32/60 correct, 0.41s/q
+  shuffle4: 80 new, 41/80 correct, 0.41s/q
+  shuffle4: 100 new, 50/100 correct, 0.41s/q
+  shuffle4: 120 new, 62/120 correct, 0.41s/q
+  shuffle4: 140 new, 75/140 correct, 0.41s/q
+  shuffle4: 160 new, 87/160 correct, 0.41s/q
+  shuffle4: 180 new, 102/180 correct, 0.41s/q
+shuffle4 done in 74s (180 new rows)
+  reverse4: 20 new, 12/20 correct, 0.41s/q
+  reverse4: 40 new, 22/40 correct, 0.41s/q
+  reverse4: 60 new, 36/60 correct, 0.41s/q
+  reverse4: 80 new, 45/80 correct, 0.41s/q
+  reverse4: 100 new, 54/100 correct, 0.41s/q
+  reverse4: 120 new, 66/120 correct, 0.41s/q
+  reverse4: 140 new, 78/140 correct, 0.41s/q
+  reverse4: 160 new, 90/160 correct, 0.41s/q
+  reverse4: 180 new, 105/180 correct, 0.41s/q
+reverse4 done in 74s (180 new rows)
+  single1: 20 new, 15/20 correct, 0.11s/q
+  single1: 40 new, 23/40 correct, 0.11s/q
+  single1: 60 new, 35/60 correct, 0.10s/q
+  single1: 80 new, 45/80 correct, 0.11s/q
+  single1: 100 new, 53/100 correct, 0.11s/q
+  single1: 120 new, 65/120 correct, 0.11s/q
+  single1: 140 new, 77/140 correct, 0.11s/q
+  single1: 160 new, 89/160 correct, 0.11s/q
+  single1: 180 new, 102/180 correct, 0.11s/q
+single1 done in 19s (180 new rows)
+  blind: 20 new, 9/20 correct, 0.02s/q
+  blind: 40 new, 18/40 correct, 0.02s/q
+  blind: 60 new, 27/60 correct, 0.02s/q
+  blind: 80 new, 35/80 correct, 0.02s/q
+  blind: 100 new, 46/100 correct, 0.02s/q
+  blind: 120 new, 56/120 correct, 0.02s/q
+  blind: 140 new, 68/140 correct, 0.02s/q
+  blind: 160 new, 79/160 correct, 0.02s/q
+  blind: 180 new, 92/180 correct, 0.02s/q
+blind done in 4s (180 new rows)
+  relabel4: 20 new, 13/20 correct, 0.40s/q
+  relabel4: 40 new, 22/40 correct, 0.40s/q
+  relabel4: 60 new, 36/60 correct, 0.40s/q
+  relabel4: 80 new, 45/80 correct, 0.40s/q
+  relabel4: 100 new, 57/100 correct, 0.40s/q
+  relabel4: 120 new, 68/120 correct, 0.40s/q
+  relabel4: 140 new, 79/140 correct, 0.40s/q
+  relabel4: 160 new, 91/160 correct, 0.40s/q
+  relabel4: 180 new, 103/180 correct, 0.40s/q
+relabel4 done in 72s (180 new rows)
+  orig4_mask: 20 new, 11/20 correct, 0.40s/q
+  orig4_mask: 40 new, 23/40 correct, 0.40s/q
+  orig4_mask: 60 new, 34/60 correct, 0.40s/q
+  orig4_mask: 80 new, 43/80 correct, 0.40s/q
+  orig4_mask: 100 new, 51/100 correct, 0.40s/q
+  orig4_mask: 120 new, 63/120 correct, 0.40s/q
+  orig4_mask: 140 new, 74/140 correct, 0.40s/q
+  orig4_mask: 160 new, 84/160 correct, 0.40s/q
+  orig4_mask: 180 new, 95/180 correct, 0.40s/q
+orig4_mask done in 72s (180 new rows)
+  shuffle4_mask: 20 new, 10/20 correct, 0.40s/q
+  shuffle4_mask: 40 new, 21/40 correct, 0.40s/q
+  shuffle4_mask: 60 new, 32/60 correct, 0.40s/q
+  shuffle4_mask: 80 new, 41/80 correct, 0.40s/q
+  shuffle4_mask: 100 new, 50/100 correct, 0.40s/q
+  shuffle4_mask: 120 new, 62/120 correct, 0.40s/q
+  shuffle4_mask: 140 new, 73/140 correct, 0.40s/q
+  shuffle4_mask: 160 new, 83/160 correct, 0.40s/q
+  shuffle4_mask: 180 new, 94/180 correct, 0.40s/q
+shuffle4_mask done in 72s (180 new rows)
+=== llava-hf/llava-onevision-qwen2-7b-ov-hf Sun Dec 13 06:13:10 PM PST 2026
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind', 'relabel4', 'orig4_mask', 'shuffle4_mask'] -> results/runs/llava-onevision-qwen2-7b-ov-hf-bf16
+  orig4: 20 new, 13/20 correct, 0.90s/q
+  orig4: 40 new, 21/40 correct, 0.90s/q
+  orig4: 60 new, 34/60 correct, 0.91s/q
+  orig4: 80 new, 43/80 correct, 0.90s/q
+  orig4: 100 new, 52/100 correct, 0.90s/q
+  orig4: 120 new, 62/120 correct, 0.90s/q
+  orig4: 140 new, 72/140 correct, 0.90s/q
+  orig4: 160 new, 83/160 correct, 0.90s/q
+  orig4: 180 new, 95/180 correct, 0.90s/q
+orig4 done in 167s (180 new rows)
+  shuffle4: 20 new, 12/20 correct, 0.90s/q
+  shuffle4: 40 new, 21/40 correct, 0.90s/q
+  shuffle4: 60 new, 33/60 correct, 0.90s/q
+  shuffle4: 80 new, 42/80 correct, 0.90s/q
+  shuffle4: 100 new, 50/100 correct, 0.90s/q
+  shuffle4: 120 new, 60/120 correct, 0.90s/q
+  shuffle4: 140 new, 69/140 correct, 0.90s/q
+  shuffle4: 160 new, 79/160 correct, 0.90s/q
+  shuffle4: 180 new, 88/180 correct, 0.90s/q
+shuffle4 done in 163s (180 new rows)
+  reverse4: 20 new, 12/20 correct, 0.90s/q
+  reverse4: 40 new, 21/40 correct, 0.90s/q
+  reverse4: 60 new, 32/60 correct, 0.90s/q
+  reverse4: 80 new, 40/80 correct, 0.90s/q
+  reverse4: 100 new, 48/100 correct, 0.90s/q
+  reverse4: 120 new, 58/120 correct, 0.90s/q
+  reverse4: 140 new, 69/140 correct, 0.90s/q
+  reverse4: 160 new, 79/160 correct, 0.91s/q
+  reverse4: 180 new, 88/180 correct, 0.90s/q
+reverse4 done in 162s (180 new rows)
+  single1: 20 new, 7/20 correct, 0.23s/q
+  single1: 40 new, 14/40 correct, 0.23s/q
+  single1: 60 new, 29/60 correct, 0.23s/q
+  single1: 80 new, 39/80 correct, 0.23s/q
+  single1: 100 new, 47/100 correct, 0.23s/q
+  single1: 120 new, 56/120 correct, 0.23s/q
+  single1: 140 new, 68/140 correct, 0.23s/q
+  single1: 160 new, 81/160 correct, 0.23s/q
+  single1: 180 new, 95/180 correct, 0.23s/q
+single1 done in 41s (180 new rows)
+  blind: 20 new, 7/20 correct, 0.02s/q
+  blind: 40 new, 16/40 correct, 0.02s/q
+  blind: 60 new, 24/60 correct, 0.02s/q
+  blind: 80 new, 34/80 correct, 0.02s/q
+  blind: 100 new, 42/100 correct, 0.02s/q
+  blind: 120 new, 52/120 correct, 0.02s/q
+  blind: 140 new, 57/140 correct, 0.02s/q
+  blind: 160 new, 60/160 correct, 0.02s/q
+  blind: 180 new, 67/180 correct, 0.02s/q
+blind done in 4s (180 new rows)
+  relabel4: 20 new, 12/20 correct, 0.90s/q
+  relabel4: 40 new, 21/40 correct, 0.90s/q
+  relabel4: 60 new, 33/60 correct, 0.90s/q
+  relabel4: 80 new, 41/80 correct, 0.90s/q
+  relabel4: 100 new, 49/100 correct, 0.90s/q
+  relabel4: 120 new, 58/120 correct, 0.90s/q
+  relabel4: 140 new, 71/140 correct, 0.90s/q
+  relabel4: 160 new, 81/160 correct, 0.90s/q
+  relabel4: 180 new, 91/180 correct, 0.89s/q
+relabel4 done in 162s (180 new rows)
+  orig4_mask: 20 new, 13/20 correct, 0.90s/q
+  orig4_mask: 40 new, 21/40 correct, 0.90s/q
+  orig4_mask: 60 new, 32/60 correct, 0.90s/q
+  orig4_mask: 80 new, 41/80 correct, 0.90s/q
+  orig4_mask: 100 new, 48/100 correct, 0.89s/q
+  orig4_mask: 120 new, 58/120 correct, 0.89s/q
+  orig4_mask: 140 new, 66/140 correct, 0.89s/q
+  orig4_mask: 160 new, 73/160 correct, 0.90s/q
+  orig4_mask: 180 new, 84/180 correct, 0.89s/q
+orig4_mask done in 161s (180 new rows)
+  shuffle4_mask: 20 new, 12/20 correct, 0.89s/q
+  shuffle4_mask: 40 new, 21/40 correct, 0.89s/q
+  shuffle4_mask: 60 new, 33/60 correct, 0.90s/q
+  shuffle4_mask: 80 new, 43/80 correct, 0.90s/q
+  shuffle4_mask: 100 new, 51/100 correct, 0.89s/q
+  shuffle4_mask: 120 new, 62/120 correct, 0.90s/q
+  shuffle4_mask: 140 new, 70/140 correct, 0.90s/q
+  shuffle4_mask: 160 new, 77/160 correct, 0.90s/q
+  shuffle4_mask: 180 new, 85/180 correct, 0.89s/q
+shuffle4_mask done in 161s (180 new rows)
+
+model | cond | answers | correct | mean letter_mass
+InternVL3-8B-hf-bf16 blind 180 92 0.871
+InternVL3-8B-hf-bf16 orig4 180 96 0.999
+InternVL3-8B-hf-bf16 orig4_mask 180 95 0.999
+InternVL3-8B-hf-bf16 relabel4 180 103 0.999
+InternVL3-8B-hf-bf16 reverse4 180 105 0.999
+InternVL3-8B-hf-bf16 shuffle4 180 102 0.999
+InternVL3-8B-hf-bf16 shuffle4_mask 180 94 0.999
+InternVL3-8B-hf-bf16 single1 180 102 0.999
+Qwen2.5-VL-3B-Instruct-4bit blind 180 100 0.991
+Qwen2.5-VL-3B-Instruct-4bit orig2 180 94 0.958
+Qwen2.5-VL-3B-Instruct-4bit orig4 180 93 0.989
+Qwen2.5-VL-3B-Instruct-4bit orig4_mask 180 93 0.988
+Qwen2.5-VL-3B-Instruct-4bit orig8 180 95 0.988
+Qwen2.5-VL-3B-Instruct-4bit r1_orig4 180 88 0.984
+Qwen2.5-VL-3B-Instruct-4bit r1_shuffle4 180 91 0.985
+Qwen2.5-VL-3B-Instruct-4bit r2_orig4 180 84 0.86
+Qwen2.5-VL-3B-Instruct-4bit relabel4 180 96 0.994
+Qwen2.5-VL-3B-Instruct-4bit reverse4 180 95 0.988
+Qwen2.5-VL-3B-Instruct-4bit shuffle4 180 96 0.988
+Qwen2.5-VL-3B-Instruct-4bit shuffle4_mask 180 92 0.989
+Qwen2.5-VL-3B-Instruct-4bit shuffle8 180 98 0.988
+Qwen2.5-VL-3B-Instruct-4bit single1 180 91 0.95
+Qwen2.5-VL-7B-Instruct-bf16 blind 180 86 0.995
+Qwen2.5-VL-7B-Instruct-bf16 orig4 180 97 0.995
+Qwen2.5-VL-7B-Instruct-bf16 orig4_mask 180 93 0.996
+Qwen2.5-VL-7B-Instruct-bf16 relabel4 180 89 0.996
+Qwen2.5-VL-7B-Instruct-bf16 reverse4 180 96 0.995
+Qwen2.5-VL-7B-Instruct-bf16 shuffle4 180 95 0.995
+Qwen2.5-VL-7B-Instruct-bf16 shuffle4_mask 180 92 0.996
+Qwen2.5-VL-7B-Instruct-bf16 single1 180 90 0.997
+Qwen3-VL-8B-Instruct-bf16 blind 180 91 1.0
+Qwen3-VL-8B-Instruct-bf16 orig4 180 103 1.0
+Qwen3-VL-8B-Instruct-bf16 orig4_mask 180 101 1.0
+Qwen3-VL-8B-Instruct-bf16 relabel4 180 98 0.999
+Qwen3-VL-8B-Instruct-bf16 reverse4 180 102 1.0
+Qwen3-VL-8B-Instruct-bf16 shuffle4 180 100 1.0
+Qwen3-VL-8B-Instruct-bf16 shuffle4_mask 180 98 1.0
+Qwen3-VL-8B-Instruct-bf16 single1 180 98 1.0
+llava-onevision-qwen2-7b-ov-hf-bf16 blind 180 67 0.999
+llava-onevision-qwen2-7b-ov-hf-bf16 orig4 180 95 0.998
+llava-onevision-qwen2-7b-ov-hf-bf16 orig4_mask 180 84 0.998
+llava-onevision-qwen2-7b-ov-hf-bf16 relabel4 180 91 0.998
+llava-onevision-qwen2-7b-ov-hf-bf16 reverse4 180 88 0.998
+llava-onevision-qwen2-7b-ov-hf-bf16 shuffle4 180 88 0.998
+llava-onevision-qwen2-7b-ov-hf-bf16 shuffle4_mask 180 85 0.998
+llava-onevision-qwen2-7b-ov-hf-bf16 single1 180 95 0.999
+finished Sun Dec 13 06:30:20 PM PST 2026
