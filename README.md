@@ -23,7 +23,7 @@ Accuracy (%) on 60 questions per type. The text prior never sees a video.
 | Intent | 33 | 67 | 62 | 57 | 60 | 47 | **63** | 62 |
 
 1. **Neither model uses frame order.** Shuffling the frames changes at most 12% of answers and never changes accuracy significantly. Of 190 correct answers, 2 needed the frames in the right order.
-2. **The 3B model doesn't need the video.** It is as accurate without it on every type. The 7B model uses the picture for intent (63 vs. 47 without video, McNemar p = 0.03) but does not beat the text prior (67).
+2. **The 3B model doesn't need the video.** It is as accurate without it on every type. The 7B model does better with the picture on intent (63 vs. 47 without video, McNemar p = 0.03, not significant after Holm correction across all video and order tests) and still does not beat the text prior (67).
 3. **Option letters steer the 3B model.** Re-lettering options changes 47% of its temporal answers.
 4. **Repairs failed.** Timeline-first prompting (R1) and YOLO11 + ByteTrack evidence (R2) did not make either model order-sensitive; R2 lowered intent accuracy from 57 to 43.
 5. **Pitfalls found in raw outputs.** A prompt offering a non-existent option C (spatial 0/60 in E1), a letter "fix" that was wrong on 28/60 items, and burned-in clocks on 51/60 clips that leak frame order.

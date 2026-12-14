@@ -297,6 +297,12 @@ def main(argv=None):
     adj = holm([x[3] for x in tests])
     N["holm"] = [dict(model=m, qtype=t, test=nm, p=p, p_holm=a_) for (m, t, nm, p), a_ in zip(tests, adj)]
     N["holm_significant"] = [h for h in N["holm"] if h["p_holm"] < 0.05]
+    h7 = next(h for h in N["holm"] if h["model"] == "7B" and h["qtype"] == "intent" and h["test"] == "video")
+    (gen / "final_holm.tex").write_text(
+        f"\\newcommand{{\\HolmTests}}{{{len(tests)}}}\n"
+        f"\\newcommand{{\\HolmModels}}{{{len(allm)}}}\n"
+        f"\\newcommand{{\\HolmPSevenIntent}}{{{h7['p_holm']:.2f}}}\n"
+        f"\\newcommand{{\\HolmSignificant}}{{{len(N['holm_significant'])}}}\n")
     N["families"] = fam
     N["families_correct_total"] = sum(f["categories"].get("correct", 0) for f in fam.values())
     N["families_order_dependent_total"] = sum(f["categories"].get("order-dependent", 0) for f in fam.values())
