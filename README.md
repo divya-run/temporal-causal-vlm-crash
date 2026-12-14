@@ -10,9 +10,9 @@ Divya Rajasekar · CMPE 249 Intelligent Autonomous Systems, San José State Univ
 
 ## The question
 
-A compact vision-language model can answer crash-video questions above chance. Did it use the video to do that, and did it use the video's **order**? We test this on 180 multiple-choice questions (60 dashcam clips × temporal / spatial / intent) from [AccidentBench / M4R](https://huggingface.co/datasets/Open-Space-Reasoning/M4R) with Qwen2.5-VL-3B (4-bit) and Qwen2.5-VL-7B, 4 frames per clip, on an SJSU HPC A100.
+A compact vision-language model can answer crash-video questions above chance. Did it use the video to do that, and did it use the video's **order**? We test this on 180 multiple-choice questions (60 dashcam clips × temporal / spatial / intent) from [AccidentBench / M4R](https://huggingface.co/datasets/Open-Space-Reasoning/M4R) with five compact open models from four families (Qwen2.5-VL 3B and 7B, Qwen3-VL-8B, InternVL3-8B, LLaVA-OneVision-7B), 4 frames per clip, on an SJSU HPC A100.
 
-## Results (SJSU HPC, one A100 40 GB, 3,960 answers)
+## Results (SJSU HPC, one A100 40 GB, 8,280 answers)
 
 Accuracy (%) on 60 questions per type. The text prior never sees a video.
 
@@ -22,13 +22,15 @@ Accuracy (%) on 60 questions per type. The text prior never sees a video.
 | Spatial | 50 | 53 | 52 | 50 | 48 | 47 | 45 | 43 |
 | Intent | 33 | 67 | 62 | 57 | 60 | 47 | **63** | 62 |
 
-1. **Neither model uses frame order.** Shuffling the frames changes at most 12% of answers and never changes accuracy significantly. Of 190 correct answers, 2 needed the frames in the right order.
-2. **The 3B model doesn't need the video.** It is as accurate without it on every type. The 7B model does better with the picture on intent (63 vs. 47 without video, McNemar p = 0.03, not significant after Holm correction across all video and order tests) and still does not beat the text prior (67).
+All five models on the same questions (4 frames / no video / shuffled, %) are in `paper/generated/final_families.tex` (Table III of the report).
+
+1. **No model uses frame order.** After Holm correction over 30 video and order tests, no model is more accurate with ordered than shuffled frames. Of 484 correct answers across the five models, 13 needed the frames in the right order; 337 were also given with no video.
+2. **The 3B model doesn't need the video.** It is as accurate without it on every type. The 7B model does better with the picture on intent (63 vs. 47 without video, McNemar p = 0.03, not significant after Holm correction) and still does not beat the text prior (67). The only significant video effect is LLaVA-OneVision on intent (55 vs. 25), and only because it guesses below chance without the video; it also stays below the text prior.
 3. **Option letters steer the 3B model.** Re-lettering options changes 47% of its temporal answers.
 4. **Repairs failed.** Timeline-first prompting (R1) and YOLO11 + ByteTrack evidence (R2) did not make either model order-sensitive; R2 lowered intent accuracy from 57 to 43.
 5. **Pitfalls found in raw outputs.** A prompt offering a non-existent option C (spatial 0/60 in E1), a letter "fix" that was wrong on 28/60 items, and burned-in clocks on 51/60 clips that leak frame order.
 
-Model: Qwen2.5-VL-3B-Instruct (4-bit NF4) and Qwen2.5-VL-7B-Instruct (bf16). Cost: 0.24 s and 2.9 GB per question (3B), 0.22 s and 16.9 GB (7B).
+Models: Qwen2.5-VL-3B-Instruct (4-bit NF4) and Qwen2.5-VL-7B-Instruct (bf16) for every experiment; Qwen3-VL-8B-Instruct, InternVL3-8B-hf and LLaVA-OneVision-qwen2-7b-ov-hf (bf16) for the core probes, clock mask and re-lettering. Cost: 0.24 s and 2.9 GB per question (3B), 0.22 s and 16.9 GB (7B).
 
 ## Where every number in the paper comes from
 
@@ -37,13 +39,14 @@ Model: Qwen2.5-VL-3B-Instruct (4-bit NF4) and Qwen2.5-VL-7B-Instruct (bf16). Cos
 | Table I (video vs. no video vs. text prior) | `results/runs/*/orig4.jsonl`, `blind.jsonl`; QA pool | `python -m t23.report` → `paper/generated/final_blind.tex` |
 | Table II, Fig. 2 (order probes, clock mask) | `results/runs/*/{orig4,shuffle4,reverse4,single1,orig4_mask,shuffle4_mask}.jsonl` | `t23.report` → `final_probes.tex`, `figures/final_probes.pdf` |
 | Fig. 3 (blind-answerable / order-free / order-dependent) | same + `blind.jsonl` | `t23.report` → `figures/final_categories.pdf` |
-| Table III (frames, re-lettering) | `results/runs/Qwen2.5-VL-3B-Instruct-4bit/{single1,orig2,orig4,orig8,shuffle8,relabel4}.jsonl` | `t23.report` → `final_ablation.tex` |
-| Table IV (repairs) | `.../{r1_orig4,r1_shuffle4,r2_orig4}.jsonl`, `detector_tracks.json` | `t23.report` → `final_repairs.tex` |
-| Table V (latency, memory) | `latency_s`, `peak_mem_gb`, `n_tokens` fields in every run file | `t23.report` → `final_cost.tex` |
+| Table III (all five models; Holm-corrected tests) | `results/runs/{Qwen3-VL-8B-Instruct,InternVL3-8B-hf,llava-onevision-qwen2-7b-ov-hf}-bf16/*.jsonl` + the two Qwen2.5-VL runs | `t23.report` → `final_families.tex`, `final_holm.tex` (counts and adjusted p in `final_numbers.json` → `families`, `holm`) |
+| Table IV (frames, re-lettering) | `results/runs/Qwen2.5-VL-3B-Instruct-4bit/{single1,orig2,orig4,orig8,shuffle8,relabel4}.jsonl` | `t23.report` → `final_ablation.tex` |
+| Table V (repairs) | `.../{r1_orig4,r1_shuffle4,r2_orig4}.jsonl`, `detector_tracks.json` | `t23.report` → `final_repairs.tex` |
+| Table VI (latency, memory) | `latency_s`, `peak_mem_gb`, `n_tokens` fields in every run file | `t23.report` → `final_cost.tex` |
 | Sec. V (E1 bugs, letter bias) | `results/results_e1.jsonl` (Dec 1 Colab run) | `python -m t23.analyze` → `results/summary.json` |
 | Clock overlay count (51/60) | `results/overlay_audit.json` (manual audit) | – |
 | All quoted numbers | – | `results/final_numbers.json` |
-| Job logs (incl. failed attempts) | `logs/` (see `logs/README.md`) | `hpc/t23_3b.sbatch`, `hpc/t23_7b.sbatch` |
+| Job logs (incl. failed attempts) | `logs/` (see `logs/README.md`) | `hpc/t23_3b.sbatch`, `hpc/t23_7b.sbatch`, `hpc/t23_more.sbatch` |
 
 ## Repository layout
 

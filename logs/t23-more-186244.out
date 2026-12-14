@@ -1,0 +1,48 @@
+job 186244 on cs002.hpc.coe, started Sun Dec 13 05:21:30 PM PST 2026
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+torch 2.11.0+cu128 | transformers 5.27.1
+CUDA_VISIBLE_DEVICES from Slurm: 0
+index, memory.used [MiB], utilization.gpu [%]
+0, 0 MiB, 100 %
+1, 0 MiB, 0 %
+2, 0 MiB, 0 %
+3, 0 MiB, 0 %
+using physical GPU 1
+=== Qwen/Qwen3-VL-8B-Instruct Sun Dec 13 05:22:11 PM PST 2026
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind', 'relabel4', 'orig4_mask', 'shuffle4_mask'] -> results/runs/Qwen3-VL-8B-Instruct-bf16
+!!! Qwen/Qwen3-VL-8B-Instruct FAILED
+=== OpenGVLab/InternVL3-8B-hf Sun Dec 13 05:25:19 PM PST 2026
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind', 'relabel4', 'orig4_mask', 'shuffle4_mask'] -> results/runs/InternVL3-8B-hf-bf16
+!!! OpenGVLab/InternVL3-8B-hf FAILED
+=== llava-hf/llava-onevision-qwen2-7b-ov-hf Sun Dec 13 05:27:44 PM PST 2026
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind', 'relabel4', 'orig4_mask', 'shuffle4_mask'] -> results/runs/llava-onevision-qwen2-7b-ov-hf-bf16
+!!! llava-hf/llava-onevision-qwen2-7b-ov-hf FAILED
+
+model | cond | answers | correct | mean letter_mass
+Qwen2.5-VL-3B-Instruct-4bit blind 180 100 0.991
+Qwen2.5-VL-3B-Instruct-4bit orig2 180 94 0.958
+Qwen2.5-VL-3B-Instruct-4bit orig4 180 93 0.989
+Qwen2.5-VL-3B-Instruct-4bit orig4_mask 180 93 0.988
+Qwen2.5-VL-3B-Instruct-4bit orig8 180 95 0.988
+Qwen2.5-VL-3B-Instruct-4bit r1_orig4 180 88 0.984
+Qwen2.5-VL-3B-Instruct-4bit r1_shuffle4 180 91 0.985
+Qwen2.5-VL-3B-Instruct-4bit r2_orig4 180 84 0.86
+Qwen2.5-VL-3B-Instruct-4bit relabel4 180 96 0.994
+Qwen2.5-VL-3B-Instruct-4bit reverse4 180 95 0.988
+Qwen2.5-VL-3B-Instruct-4bit shuffle4 180 96 0.988
+Qwen2.5-VL-3B-Instruct-4bit shuffle4_mask 180 92 0.989
+Qwen2.5-VL-3B-Instruct-4bit shuffle8 180 98 0.988
+Qwen2.5-VL-3B-Instruct-4bit single1 180 91 0.95
+Qwen2.5-VL-7B-Instruct-bf16 blind 180 86 0.995
+Qwen2.5-VL-7B-Instruct-bf16 orig4 180 97 0.995
+Qwen2.5-VL-7B-Instruct-bf16 orig4_mask 180 93 0.996
+Qwen2.5-VL-7B-Instruct-bf16 relabel4 180 89 0.996
+Qwen2.5-VL-7B-Instruct-bf16 reverse4 180 96 0.995
+Qwen2.5-VL-7B-Instruct-bf16 shuffle4 180 95 0.995
+Qwen2.5-VL-7B-Instruct-bf16 shuffle4_mask 180 92 0.996
+Qwen2.5-VL-7B-Instruct-bf16 single1 180 90 0.997
+finished Sun Dec 13 05:30:27 PM PST 2026
