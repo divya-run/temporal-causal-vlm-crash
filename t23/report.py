@@ -302,7 +302,11 @@ def main(argv=None):
         f"\\newcommand{{\\HolmTests}}{{{len(tests)}}}\n"
         f"\\newcommand{{\\HolmModels}}{{{len(allm)}}}\n"
         f"\\newcommand{{\\HolmPSevenIntent}}{{{h7['p_holm']:.2f}}}\n"
-        f"\\newcommand{{\\HolmSignificant}}{{{len(N['holm_significant'])}}}\n")
+        f"\\newcommand{{\\HolmSignificant}}{{{len(N['holm_significant'])}}}\n"
+        f"\\newcommand{{\\FamCorrect}}{{{sum(f['categories'].get('correct', 0) for f in fam.values())}}}\n"
+        f"\\newcommand{{\\FamBlind}}{{{sum(f['categories'].get('blind-answerable', 0) for f in fam.values())}}}\n"
+        f"\\newcommand{{\\FamOrderDep}}{{{sum(f['categories'].get('order-dependent', 0) for f in fam.values())}}}\n"
+        f"\\newcommand{{\\FamMaxFlip}}{{{max(100 * f[t]['flip_order'] for f in fam.values() for t in QTYPES if f[t].get('flip_order') is not None):.0f}}}\n")
     N["families"] = fam
     N["families_correct_total"] = sum(f["categories"].get("correct", 0) for f in fam.values())
     N["families_order_dependent_total"] = sum(f["categories"].get("order-dependent", 0) for f in fam.values())
@@ -321,6 +325,7 @@ def main(argv=None):
             cells += [pct(F[t]["orig4"], n), pct(F[t]["blind"], n), pct(F[t]["shuffle4"], n)]
         fo = [F[t].get("flip_order") for t in QTYPES if F[t].get("flip_order") is not None]
         fr = [F[t].get("flip_relabel") for t in QTYPES if F[t].get("flip_relabel") is not None]
+        fo, fr = [x for x in fo if x == x], [x for x in fr if x == x]
         cells += [f"{100 * sum(fo) / len(fo):.0f}" if fo else "--", f"{100 * sum(fr) / len(fr):.0f}" if fr else "--"]
         L.append(f"{short} & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
