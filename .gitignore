@@ -34,4 +34,6 @@ venv/
 *.log
 video/scenes/
 video/*.mp4
-logs/
+video/broll/
+video/build/
+video/takes/

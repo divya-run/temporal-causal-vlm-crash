@@ -1,0 +1,23 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 252, in <module>
+    main()
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 202, in main
+    scorer = DryScorer() if a.dry_run else QwenScorer(a.model, a.quant)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/atipa/data/cmpe249-fa26/students/020092735/temporal-causal-vlm-crash/t23/run_eval.py", line 108, in __init__
+    self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(model_id, **kw).eval()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/transformers/modeling_utils.py", line 279, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/transformers/modeling_utils.py", line 4380, in from_pretrained
+    device_map = _get_device_map(model, device_map, max_memory, hf_quantizer, torch_dtype, keep_in_fp32_regex)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/transformers/modeling_utils.py", line 1304, in _get_device_map
+    hf_quantizer.validate_environment(device_map=device_map)
+  File "/data/cmpe249-fa26/students/020092735/t23/env/lib64/python3.12/site-packages/transformers/quantizers/quantizer_bnb_4bit.py", line 104, in validate_environment
+    raise ValueError(
+ValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU or the disk while keeping these modules in 32-bit, you need to set `llm_int8_enable_fp32_cpu_offload=True` and pass a custom `device_map` to `from_pretrained`. Check https://huggingface.co/docs/transformers/main/en/main_classes/quantization#offload-between-cpu-and-gpu for more details. 

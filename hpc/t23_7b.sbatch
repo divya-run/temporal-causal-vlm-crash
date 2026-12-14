@@ -19,6 +19,7 @@ BASE=/data/cmpe249-fa26/students/$USER
 export HF_HOME=$BASE/cache/huggingface TORCH_HOME=$BASE/cache/torch
 source $BASE/t23/env/bin/activate 2>/dev/null || export PATH="$BASE/t23/env/bin:$PATH"
 cd "$SLURM_SUBMIT_DIR"
+source hpc/pick_gpu.sh
 python -m t23.run_eval --qa-dir data/M4R/land_space/short/easy --video-dir data/M4R/land_space/short/videos \
     --out results/runs --model Qwen/Qwen2.5-VL-7B-Instruct --quant bf16 --conds core,relabel4,orig4_mask,shuffle4_mask
 echo "finished $(date)"

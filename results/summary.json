@@ -88,9 +88,617 @@
   }
  },
  "e1_overall": 63,
- "run_tag": null,
- "conds_present": {},
- "acc": {},
- "paired": {},
- "latency": {}
+ "run_tag": "Qwen2.5-VL-3B-Instruct-4bit",
+ "conds_present": {
+  "blind": 180,
+  "orig2": 180,
+  "orig4": 180,
+  "orig4_mask": 180,
+  "orig8": 180,
+  "r1_orig4": 180,
+  "r1_shuffle4": 180,
+  "r2_orig4": 180,
+  "relabel4": 180,
+  "reverse4": 180,
+  "shuffle4": 180,
+  "shuffle4_mask": 180,
+  "shuffle8": 180,
+  "single1": 180
+ },
+ "acc": {
+  "blind": {
+   "temporal": [
+    32,
+    60
+   ],
+   "spatial": [
+    31,
+    60
+   ],
+   "intent": [
+    37,
+    60
+   ]
+  },
+  "orig2": {
+   "temporal": [
+    30,
+    60
+   ],
+   "spatial": [
+    30,
+    60
+   ],
+   "intent": [
+    34,
+    60
+   ]
+  },
+  "orig4": {
+   "temporal": [
+    29,
+    60
+   ],
+   "spatial": [
+    30,
+    60
+   ],
+   "intent": [
+    34,
+    60
+   ]
+  },
+  "orig4_mask": {
+   "temporal": [
+    31,
+    60
+   ],
+   "spatial": [
+    29,
+    60
+   ],
+   "intent": [
+    33,
+    60
+   ]
+  },
+  "orig8": {
+   "temporal": [
+    29,
+    60
+   ],
+   "spatial": [
+    32,
+    60
+   ],
+   "intent": [
+    34,
+    60
+   ]
+  },
+  "r1_orig4": {
+   "temporal": [
+    25,
+    60
+   ],
+   "spatial": [
+    29,
+    60
+   ],
+   "intent": [
+    34,
+    60
+   ]
+  },
+  "r1_shuffle4": {
+   "temporal": [
+    26,
+    60
+   ],
+   "spatial": [
+    31,
+    60
+   ],
+   "intent": [
+    34,
+    60
+   ]
+  },
+  "r2_orig4": {
+   "temporal": [
+    28,
+    60
+   ],
+   "spatial": [
+    30,
+    60
+   ],
+   "intent": [
+    26,
+    60
+   ]
+  },
+  "relabel4": {
+   "temporal": [
+    26,
+    60
+   ],
+   "spatial": [
+    33,
+    60
+   ],
+   "intent": [
+    37,
+    60
+   ]
+  },
+  "reverse4": {
+   "temporal": [
+    30,
+    60
+   ],
+   "spatial": [
+    29,
+    60
+   ],
+   "intent": [
+    36,
+    60
+   ]
+  },
+  "shuffle4": {
+   "temporal": [
+    31,
+    60
+   ],
+   "spatial": [
+    29,
+    60
+   ],
+   "intent": [
+    36,
+    60
+   ]
+  },
+  "shuffle4_mask": {
+   "temporal": [
+    30,
+    60
+   ],
+   "spatial": [
+    30,
+    60
+   ],
+   "intent": [
+    32,
+    60
+   ]
+  },
+  "shuffle8": {
+   "temporal": [
+    28,
+    60
+   ],
+   "spatial": [
+    30,
+    60
+   ],
+   "intent": [
+    40,
+    60
+   ]
+  },
+  "single1": {
+   "temporal": [
+    28,
+    60
+   ],
+   "spatial": [
+    29,
+    60
+   ],
+   "intent": [
+    34,
+    60
+   ]
+  }
+ },
+ "paired": {
+  "orig4|shuffle4": {
+   "temporal": {
+    "n": 60,
+    "b": 1,
+    "c": 3,
+    "p": 0.625,
+    "flip": 0.11666666666666667,
+    "tv": 0.023739157741268477
+   },
+   "spatial": {
+    "n": 60,
+    "b": 1,
+    "c": 0,
+    "p": 1.0,
+    "flip": 0.016666666666666666,
+    "tv": 0.00724233016371727
+   },
+   "intent": {
+    "n": 60,
+    "b": 0,
+    "c": 2,
+    "p": 0.5,
+    "flip": 0.03333333333333333,
+    "tv": 0.01635867323105534
+   }
+  },
+  "orig4|reverse4": {
+   "temporal": {
+    "n": 60,
+    "b": 2,
+    "c": 3,
+    "p": 1.0,
+    "flip": 0.15,
+    "tv": 0.02808121790488561
+   },
+   "spatial": {
+    "n": 60,
+    "b": 1,
+    "c": 0,
+    "p": 1.0,
+    "flip": 0.016666666666666666,
+    "tv": 0.00876036634047826
+   },
+   "intent": {
+    "n": 60,
+    "b": 1,
+    "c": 3,
+    "p": 0.625,
+    "flip": 0.1,
+    "tv": 0.020822234451770782
+   }
+  },
+  "orig4|single1": {
+   "temporal": {
+    "n": 60,
+    "b": 8,
+    "c": 7,
+    "p": 1.0,
+    "flip": 0.3,
+    "tv": 0.06105648272981246
+   },
+   "spatial": {
+    "n": 60,
+    "b": 6,
+    "c": 5,
+    "p": 1.0,
+    "flip": 0.18333333333333332,
+    "tv": 0.057358691344658534
+   },
+   "intent": {
+    "n": 60,
+    "b": 4,
+    "c": 4,
+    "p": 1.0,
+    "flip": 0.16666666666666666,
+    "tv": 0.052597433949510254
+   }
+  },
+  "orig4|blind": {
+   "temporal": {
+    "n": 60,
+    "b": 8,
+    "c": 11,
+    "p": 0.6476058959960938,
+    "flip": 0.38333333333333336,
+    "tv": 0.08744064643979073
+   },
+   "spatial": {
+    "n": 60,
+    "b": 1,
+    "c": 2,
+    "p": 1.0,
+    "flip": 0.05,
+    "tv": 0.020820082475741703
+   },
+   "intent": {
+    "n": 60,
+    "b": 3,
+    "c": 6,
+    "p": 0.5078125,
+    "flip": 0.16666666666666666,
+    "tv": 0.07550450420627991
+   }
+  },
+  "orig8|shuffle8": {
+   "temporal": {
+    "n": 60,
+    "b": 3,
+    "c": 2,
+    "p": 1.0,
+    "flip": 0.08333333333333333,
+    "tv": 0.028766654524952175
+   },
+   "spatial": {
+    "n": 60,
+    "b": 2,
+    "c": 0,
+    "p": 0.5,
+    "flip": 0.03333333333333333,
+    "tv": 0.0051708690822124485
+   },
+   "intent": {
+    "n": 60,
+    "b": 0,
+    "c": 6,
+    "p": 0.03125,
+    "flip": 0.1,
+    "tv": 0.01821490377187729
+   }
+  },
+  "orig4_mask|shuffle4_mask": {
+   "temporal": {
+    "n": 60,
+    "b": 2,
+    "c": 1,
+    "p": 1.0,
+    "flip": 0.06666666666666667,
+    "tv": 0.019430693735678992
+   },
+   "spatial": {
+    "n": 60,
+    "b": 0,
+    "c": 1,
+    "p": 1.0,
+    "flip": 0.016666666666666666,
+    "tv": 0.00774685541788737
+   },
+   "intent": {
+    "n": 60,
+    "b": 1,
+    "c": 0,
+    "p": 1.0,
+    "flip": 0.03333333333333333,
+    "tv": 0.014348017144948244
+   }
+  },
+  "r1_orig4|r1_shuffle4": {
+   "temporal": {
+    "n": 60,
+    "b": 3,
+    "c": 4,
+    "p": 1.0,
+    "flip": 0.18333333333333332,
+    "tv": 0.08495704252272844
+   },
+   "spatial": {
+    "n": 60,
+    "b": 0,
+    "c": 2,
+    "p": 0.5,
+    "flip": 0.03333333333333333,
+    "tv": 0.01775748108824094
+   },
+   "intent": {
+    "n": 60,
+    "b": 3,
+    "c": 3,
+    "p": 1.0,
+    "flip": 0.15,
+    "tv": 0.07254041495422522
+   }
+  },
+  "orig4|relabel4": {
+   "temporal": {
+    "n": 60,
+    "b": 13,
+    "c": 10,
+    "p": 0.6776394844055176,
+    "flip": 0.4666666666666667,
+    "tv": NaN
+   },
+   "spatial": {
+    "n": 60,
+    "b": 6,
+    "c": 9,
+    "p": 0.60723876953125,
+    "flip": 0.25,
+    "tv": NaN
+   },
+   "intent": {
+    "n": 60,
+    "b": 4,
+    "c": 7,
+    "p": 0.548828125,
+    "flip": 0.23333333333333334,
+    "tv": NaN
+   }
+  },
+  "orig4|r1_orig4": {
+   "temporal": {
+    "n": 60,
+    "b": 10,
+    "c": 6,
+    "p": 0.454498291015625,
+    "flip": 0.35,
+    "tv": 0.13173644736719628
+   },
+   "spatial": {
+    "n": 60,
+    "b": 8,
+    "c": 7,
+    "p": 1.0,
+    "flip": 0.25,
+    "tv": 0.028604813665151597
+   },
+   "intent": {
+    "n": 60,
+    "b": 3,
+    "c": 3,
+    "p": 1.0,
+    "flip": 0.15,
+    "tv": 0.09238128721093138
+   }
+  },
+  "orig4|r2_orig4": {
+   "temporal": {
+    "n": 60,
+    "b": 9,
+    "c": 8,
+    "p": 1.0,
+    "flip": 0.35,
+    "tv": 0.09241738269726435
+   },
+   "spatial": {
+    "n": 60,
+    "b": 8,
+    "c": 8,
+    "p": 1.0,
+    "flip": 0.26666666666666666,
+    "tv": 0.13496469060579935
+   },
+   "intent": {
+    "n": 60,
+    "b": 15,
+    "c": 7,
+    "p": 0.13380050659179688,
+    "flip": 0.45,
+    "tv": 0.10844028753538927
+   }
+  }
+ },
+ "debiased_orig4": {
+  "temporal": [
+   26,
+   60
+  ],
+  "spatial": [
+   27,
+   60
+  ],
+  "intent": [
+   30,
+   60
+  ]
+ },
+ "rerun_agrees_with_e1": {
+  "temporal": 45,
+  "spatial": 0,
+  "intent": 47
+ },
+ "categories": {
+  "temporal": {
+   "order-free": 8,
+   "blind-answerable": 21,
+   "wrong": 31
+  },
+  "spatial": {
+   "blind-answerable": 29,
+   "wrong": 30,
+   "order-free": 1
+  },
+  "intent": {
+   "blind-answerable": 31,
+   "wrong": 26,
+   "order-free": 3
+  }
+ },
+ "latency": {
+  "blind": {
+   "median_s": 0.051,
+   "peak_gb": 2.701,
+   "tokens": 97.78888888888889,
+   "letter_mass": 0.9907042135794958,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "orig2": {
+   "median_s": 0.15,
+   "peak_gb": 2.751,
+   "tokens": 395.7888888888889,
+   "letter_mass": 0.9579695244630178,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "orig4": {
+   "median_s": 0.243,
+   "peak_gb": 2.862,
+   "tokens": 687.7888888888889,
+   "letter_mass": 0.9885860360331006,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "orig4_mask": {
+   "median_s": 0.245,
+   "peak_gb": 2.862,
+   "tokens": 687.7888888888889,
+   "letter_mass": 0.9882297313875622,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "orig8": {
+   "median_s": 0.473,
+   "peak_gb": 3.084,
+   "tokens": 1271.7888888888888,
+   "letter_mass": 0.988297258483039,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "r1_orig4": {
+   "median_s": 5.226,
+   "peak_gb": 2.957,
+   "tokens": 829.2222222222222,
+   "letter_mass": 0.9836321009529961,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "r1_shuffle4": {
+   "median_s": 4.956,
+   "peak_gb": 2.958,
+   "tokens": 827.4722222222222,
+   "letter_mass": 0.9847238176398807,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "r2_orig4": {
+   "median_s": 0.252,
+   "peak_gb": 3.013,
+   "tokens": 888.2055555555555,
+   "letter_mass": 0.86027495797308,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "relabel4": {
+   "median_s": 0.245,
+   "peak_gb": 2.862,
+   "tokens": 687.7888888888889,
+   "letter_mass": 0.9942853980594211,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "reverse4": {
+   "median_s": 0.243,
+   "peak_gb": 2.862,
+   "tokens": 687.7888888888889,
+   "letter_mass": 0.9884308632877138,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "shuffle4": {
+   "median_s": 0.243,
+   "peak_gb": 2.862,
+   "tokens": 687.7888888888889,
+   "letter_mass": 0.9884586022959815,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "shuffle4_mask": {
+   "median_s": 0.245,
+   "peak_gb": 2.862,
+   "tokens": 687.7888888888889,
+   "letter_mass": 0.9886393162939283,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "shuffle8": {
+   "median_s": 0.474,
+   "peak_gb": 3.084,
+   "tokens": 1271.7888888888888,
+   "letter_mass": 0.988387225402726,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "single1": {
+   "median_s": 0.114,
+   "peak_gb": 2.721,
+   "tokens": 244.7888888888889,
+   "letter_mass": 0.9501976006612596,
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  }
+ }
 }

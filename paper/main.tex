@@ -12,55 +12,52 @@
 \usepackage{url}
 \usepackage{microtype}
 
-% ---- links (edit the video link once it is uploaded) ----
+% ---- links: paste the video link here once it is uploaded ----
 \newcommand{\RepoURL}{https://github.com/divya-run/temporal-causal-vlm-crash}
-\newcommand{\VideoURL}{https://youtu.be/REPLACE-WITH-VIDEO-ID}
 
 \definecolor{vlmblue}{HTML}{257DE0}
 \definecolor{warn}{HTML}{E8692A}
 \definecolor{softgray}{HTML}{E9E4DA}
-\newcommand{\pending}[1]{\par\noindent\fbox{\parbox{0.96\linewidth}{\centering\small\itshape #1}}\par}
-
-\input{generated/macros.tex}
 
 \begin{document}
 
 \title{Do Compact Vision-Language Models Watch the Crash?\\
-\Large Blind Baselines, Option-Letter Bias and Order Probes for Qwen2.5-VL on Dashcam Accident Video}
+\Large Order Probes and Blind Baselines on Dashcam Accident Video}
 
 \author{\IEEEauthorblockN{Divya Rajasekar}
 \IEEEauthorblockA{MS Software Engineering, San Jos\'e State University\\
 CMPE 249 Intelligent Autonomous Systems, Fall 2026 (Team T23)\\
-Code: \href{\RepoURL}{\nolinkurl{github.com/divya-run/temporal-causal-vlm-crash}}\quad
-Video: \href{\VideoURL}{2-minute demo}}}
+Code: \href{\RepoURL}{\nolinkurl{github.com/divya-run/temporal-causal-vlm-crash}}}}
 
 \maketitle
 
 \begin{abstract}
-Compact vision-language models (VLMs) are proposed as the explanation layer of driving and incident-analysis systems, but a correct answer is evidence of video understanding only if it could not have been produced without the video. We audit Qwen2.5-VL-3B (4-bit, 4 frames) on a 60-clip, 180-question diagnostic subset of AccidentBench/M4R covering temporal, spatial and intent questions. Instead of comparing with chance, we compare with blind baselines that never see the video: a constant answer and a text prior that picks the option most often correct among $\sim$1,440 held-out questions of the same split. The VLM scores 28/60 (temporal) and 35/60 (intent); the blind prior scores 22/60 and 40/60, and no difference is significant (exact McNemar $p=0.31$ and $0.33$). The model's answers are dominated by the option letter ``A'' (51/60 on temporal against a balanced key); because M4R scrambles letters against content, we can show this is a letter-ID bias rather than a position bias. Spatial accuracy of 0/60 was a prompt defect, and the first proposed fix contained a second one. On the 40 temporal items not keyed ``A'' the model is right only 8 times, below chance. We also find that 51 of 60 clips burn a clock into every frame, which can defeat frame-shuffle probes, and add a masked control. We release a resumable pipeline with constrained letter scoring, shuffle/reverse/single-frame/no-video probes, frame-budget and letter-relabel ablations, and two repairs (timeline-first prompting and YOLO11+ByteTrack evidence) with a success rule fixed in advance.
+Vision-language models (VLMs) are being added to driving stacks, and benchmarks score them by how often they answer accident questions correctly. A correct answer is evidence of video understanding only if the video was needed to produce it. We test this for Qwen2.5-VL-3B (4-bit) and Qwen2.5-VL-7B on 180 temporal, spatial and intent questions over 60 dashcam clips from AccidentBench. Each question is answered with the frames in order, shuffled, reversed, as a single frame, with the burned-in clock masked, and with no video at all, and compared with a text-only prior that never sees a clip. Neither model uses frame order: shuffling the four frames changes at most 12\% of answers and never changes accuracy significantly. Of the 190 correct answers the two models give with ordered frames, only 2 are lost when the frames are shuffled. The 3B model is no more accurate with the video than without it on any question type; the 7B model uses visual content for intent questions (63\% vs.\ 47\% without video, $p=0.03$) but still does not beat the text prior (67\%). Two prompt-level repairs, a self-written timeline and YOLO11 track summaries, do not increase order sensitivity, and the track summaries lower intent accuracy from 57\% to 43\%. We also report two evaluation bugs and an on-screen-clock confound. Our claim is that accuracy on this benchmark is not evidence of temporal reasoning for compact VLMs, and that no-video and shuffled-video controls should be reported with it.
 \end{abstract}
 
 \section{Introduction}
-A model that narrates a crash fluently but has the order of events or the cause wrong is worse than a model that hedges: a downstream planner, insurer or investigator will act on the fluent story. Recent work proposes VLMs for exactly this role, and benchmarks such as AccidentBench~\cite{gu2025accidentbench} measure how often they answer temporal, spatial and intent questions about accident video correctly. The leaderboard puts Qwen2.5-VL-7B at about 38\% on the Easy split, and the strongest proprietary models well below perfect.
+A model that narrates a crash fluently but has the order of events wrong is worse than a model that hedges, because a planner, an insurer or an investigator acts on the fluent story. VLMs are entering this role: Waymo describes a driving VLM inside its foundation model~\cite{waymo2025safeai}, and benchmarks such as AccidentBench~\cite{gu2025accidentbench} now score models on accident questions about timing, position and intent. Models that run on a vehicle are also small, so the compact end of the model range is the one that matters for deployment.
 
-Accuracy alone leaves open \emph{where} a correct answer came from. In general video QA, shuffling frames barely changes the scores of GPT-4o, Gemini or LLaVA-OneVision~\cite{feng2025breaking,xue2025arrow}, a single frame often suffices~\cite{lei2023singleframe}, and answer priors carry much of a ``temporal'' score~\cite{rahman2026temporal}. In multiple-choice evaluation, language models also prefer particular option IDs~\cite{zheng2024selection}. None of these checks has been applied to crash video with a compact model, which is the configuration that would actually be deployed on a vehicle or roadside unit.
+Benchmark accuracy does not say where a correct answer came from. In general video QA, frontier models barely change when frames are shuffled~\cite{feng2025breaking,xue2025arrow}, one frame often suffices~\cite{lei2023singleframe}, answer priors carry much of a temporal score~\cite{rahman2026temporal}, and language models favour particular option letters~\cite{zheng2024selection}. These checks had not been applied to crash video with compact models.
 
-This project started as a plan to diagnose and repair temporal-causal failures. The first baseline run (E1) changed the plan: before asking whether the model reasons about time, we have to ask whether it uses the video at all. Our contributions are:
+\textbf{Research question.} When a compact VLM answers a crash question correctly, how much of that came from the video, and how much from the order of its frames?
+
+\textbf{Claim.} On a 180-question AccidentBench subset, Qwen2.5-VL at 3B and 7B is insensitive to frame order, and the 3B model is insensitive to the video itself; accuracy on this benchmark is therefore not evidence of temporal reasoning without no-video and shuffled-video controls.
+
+\textbf{Contributions.}
 \begin{itemize}
-\item \textbf{Blind baselines for crash QA.} A text-only prior fitted on held-out M4R questions matches the 3B VLM on every question type of our diagnostic set; chance is the wrong reference point for this split (Sec.~\ref{sec:e1}).
-\item \textbf{A letter-ID bias, separated from position bias.} M4R's scrambled option letters let us show that the model favours the token ``A'', not the first-listed option (Sec.~\ref{sec:bias}).
-\item \textbf{Two documented negative results and one confound:} the spatial 0/60 prompt defect, a wrong letter-to-meaning ``fix'', and burned-in timestamps that can leak frame order through shuffling (Sec.~\ref{sec:failures}).
-\item \textbf{A reproducible probe pipeline}: constrained letter scoring, five probes, four ablations and two repairs with a pre-registered success rule, runnable on a free Colab T4 and tested end to end without a GPU (Sec.~\ref{sec:method}).
+\item A controlled probe suite (shuffle, reverse, single frame, no video, clock mask, frame budget, option re-lettering) with paired statistics, applied to two model sizes (Sec.~\ref{sec:method}).
+\item Evidence that only 2 of 190 correct answers depend on frame order, and that a text-only prior matches both models (Sec.~\ref{sec:exp}).
+\item Two negative results: neither a timeline-first prompt nor detector evidence makes the model use order (Sec.~\ref{sec:repairs}).
+\item Three evaluation pitfalls found by reading raw outputs: a prompt that offered a non-existent option, a letter-to-meaning ``fix'' that was wrong on 28 of 60 items, and on-screen clocks that leak frame order (Sec.~\ref{sec:failures}).
 \end{itemize}
 
 \section{Related Work}
-\textbf{Accident and traffic-anomaly benchmarks.} CADP~\cite{shah2018cadp} provides roadside CCTV accident clips and DoTA~\cite{yao2022dota} dashcam anomaly video with temporal annotation; both target detection rather than language QA. AccidentBench/M4R~\cite{gu2025accidentbench} adds about 2,000 videos and 19K multiple-choice questions in land, air and water scenes, with easy/medium/hard splits that differ in the number and granularity of options. It reports accuracy per reasoning type; it does not report blind or shuffled baselines, which is the gap we address. Our original plan used CADP, but its release link is no longer reachable, so we moved to M4R.
+\textbf{Accident video benchmarks.} CADP~\cite{shah2018cadp} collects roadside CCTV accident clips and DoTA~\cite{yao2020dota} annotates anomalies in dashcam video; both target detection rather than question answering. AccidentBench~\cite{gu2025accidentbench} adds about 2,000 accident videos and 19,000 multiple-choice questions on temporal, spatial and intent reasoning in three difficulty levels; its public leaderboard reports roughly 38\% for Qwen2.5-VL-7B on the Easy level. It reports accuracy only, without blind or shuffled controls.
 
-\textbf{Is a video benchmark temporal?} Feng~\emph{et al.}~\cite{feng2025breaking} split questions into LLM-answerable, semantic (shuffle-invariant) and temporal, and find that frontier models are largely shuffle-insensitive. Xue~\emph{et al.}~\cite{xue2025arrow} show that Qwen2.5-VL-7B and LLaVA models barely distinguish forward from reversed video. Rahman~\cite{rahman2026temporal} argues that a single frame and answer priors carry most temporal scores, and that shuffle sensitivity only tests whether a question needs order. Lei~\emph{et al.}~\cite{lei2023singleframe} found a strong static-appearance bias in video-language datasets. Our probes follow this line; our data adds the crash domain and an order leak (burned-in clocks) that these works do not discuss.
+\textbf{Does a video benchmark need time?} Feng et al.~\cite{feng2025breaking} split questions into those answerable without the video, those answerable from shuffled frames, and those that need order, and find most items fall in the first two groups. Xue et al.~\cite{xue2025arrow} show that large multimodal models barely distinguish forward from reversed video. Rahman~\cite{rahman2026temporal} attributes most temporal scores to single-frame content and answer priors. Lei et al.~\cite{lei2023singleframe} found that one frame often matches many in video-language learning. We apply this line of controls to crash video and add an order leak they do not discuss.
 
-\textbf{Language priors and option bias.} Blind baselines go back to VQA, where question-only models scored surprisingly well~\cite{goyal2017vqa,agrawal2018dont}. For multiple choice, Zheng~\emph{et al.}~\cite{zheng2024selection} attribute selection bias mainly to option-ID token priors and remove it with PriDe; contextual calibration~\cite{zhao2021calibrate} divides out a content-free prior. We use a label-free, leave-one-out variant of the same idea as an offline debiasing ablation.
-
-\textbf{Models.} Qwen2.5-VL~\cite{bai2025qwen25vl} encodes images and video with dynamic resolution and is available at 3B, 7B and 72B. We use the 3B instruct model in 4-bit NF4 quantization~\cite{dettmers2023qlora}, the setting that fits a free T4. For the detector-evidence repair we use YOLO11~\cite{jocher2024yolo11} with ByteTrack~\cite{zhang2022bytetrack}.
+\textbf{Language priors and option bias.} Question-only models score well on VQA~\cite{goyal2017vqa,agrawal2018dont}, which motivated balanced datasets. In multiple choice, Zheng et al.~\cite{zheng2024selection} trace selection bias to option-ID token priors and remove it without labels; contextual calibration~\cite{zhao2021calibrate} divides out a content-free prior. We use both ideas as ablations.
 
 \section{Method}\label{sec:method}
 \begin{figure*}[t]
@@ -70,18 +67,18 @@ This project started as a plan to diagnose and repair temporal-causal failures. 
   box/.style={draw=black!45, rounded corners=3pt, align=center, inner sep=4pt, fill=white, minimum height=10mm},
   probe/.style={draw=none, rounded corners=2pt, fill=softgray, align=center, inner sep=3pt, font=\scriptsize, minimum width=27mm},
   arr/.style={-{Stealth[length=2.2mm]}, thick, black!55}]
-\node[box, text width=24mm] (clip) {M4R clip\\5\,s, 10\,fps\\(60 clips)};
+\node[box, text width=24mm] (clip) {Dashcam clip\\5\,s, 10\,fps\\(60 clips)};
 \node[box, text width=26mm, right=of clip] (sample) {Uniform sampling\\4 frames, 448$\times$252};
-\node[probe, right=9mm of sample, yshift=13mm] (p1) {P1 shuffle / P2 reverse};
-\node[probe, below=1.2mm of p1] (p2) {P4 middle frame / no video};
+\node[probe, right=9mm of sample, yshift=13mm] (p1) {shuffle / reverse};
+\node[probe, below=1.2mm of p1] (p2) {1 frame / no video};
 \node[probe, below=1.2mm of p2] (p3) {2 / 8 frames, clock mask};
 \node[probe, below=1.2mm of p3] (p4) {R1 timeline / R2 tracks};
 \node[draw=black!30, dashed, rounded corners=3pt, fit=(p1)(p4), inner sep=3pt, label={[font=\scriptsize]above:one change per condition}] (pf) {};
-\node[box, text width=28mm, right=9mm of pf, fill=vlmblue!8, draw=vlmblue] (vlm) {Qwen2.5-VL-3B\\4-bit, one forward pass};
+\node[box, text width=28mm, right=9mm of pf, fill=vlmblue!8, draw=vlmblue] (vlm) {Qwen2.5-VL-3B (4-bit)\\or 7B (bf16)};
 \node[box, text width=30mm, right=of vlm] (score) {Softmax over the\\question's \emph{real} letters\\$\rightarrow$ answer, $p(\text{option})$};
-\node[box, text width=30mm, below=8mm of score] (stats) {Accuracy + Wilson CI\\binomial, McNemar\\flip rate, OSS};
+\node[box, text width=30mm, below=8mm of score] (stats) {Accuracy + Wilson CI\\paired McNemar\\answer flips};
 \node[box, text width=30mm, below=8mm of clip, fill=softgray] (qa) {Question + options\\(letters scrambled)};
-\node[box, text width=46mm, right=of qa, fill=softgray] (blind) {Blind baselines (no video):\\always ``A''; held-out text prior};
+\node[box, text width=46mm, right=of qa, fill=softgray] (blind) {Text prior (no video, no model):\\most-often-correct option text};
 \draw[arr] (clip) -- (sample);
 \draw[arr] (sample.east) -- (pf.west);
 \draw[arr] (pf.east) -- (vlm.west);
@@ -91,120 +88,91 @@ This project started as a plan to diagnose and repair temporal-causal failures. 
 \draw[arr] (qa) -- (blind);
 \draw[arr] (blind.east) -- (stats.west);
 \end{tikzpicture}
-\caption{Pipeline. Every condition changes exactly one thing relative to the E1 input (4 ordered frames). Answers are read from the next-token distribution restricted to the question's own option letters, so an answer that is not an option cannot occur. Blind baselines answer from the question text alone.}
+\caption{Evaluation pipeline. Each condition changes one thing relative to four ordered frames. Answers are read from the next-token distribution restricted to the question's own option letters.}
 \label{fig:pipeline}
 \end{figure*}
 
-\subsection{Task and data}
-Each item is a video $v$, a question $q$ and options $\{(\ell_i, c_i)\}$ with letter $\ell_i$ and content $c_i$; the label is one letter. We use AccidentBench/M4R \texttt{land\_space/short/easy}: scenes 000001--000060, one temporal, one spatial and one intent question each (180 items, the first 60 entries of each question file). Clips are 5\,s, 10\,fps, 1280$\times$720 ego-vehicle dashcam footage, so the ``roadside'' framing of our proposal applies only loosely. Temporal and intent questions have three interval options (e.g.\ ``[0,3]'', ``[4,7]'', ``[8,11]'') or actor options; spatial questions are binary (left/right). The key is balanced: 20/20/20 for temporal and intent, 30/30 for spatial. M4R lists options in scrambled letter order (scene 000002: ``B.~left, A.~right''), which matters twice below. The remaining $\sim$1,440 questions per type in the same split (scenes 61--1,500) form a \emph{held-out pool} used only to fit blind baselines.
+\subsection{Data}
+We use the AccidentBench/M4R split \texttt{land\_space/short/easy}: scenes 000001--000060, with the first temporal, spatial and intent question of each scene (180 items). Clips are 5\,s of 1280$\times$720 ego-vehicle dashcam footage at 10\,fps. Temporal and intent questions have three options (count ranges such as ``[0,3]'' or actor descriptions); spatial questions have two (left/right). The answer key is balanced (20/20/20 and 30/30). Options are listed with scrambled letters (scene 000002: ``B.~left, A.~right''), which separates option \emph{letter} from option \emph{position}. The other $\sim$1,440 questions per type in the same split form a held-out pool, used only to fit the text prior.
 
-\subsection{Model and scoring}
-Qwen2.5-VL-3B-Instruct runs in 4-bit NF4 with bfloat16 compute on a Colab T4 (16\,GB). Frames are sampled at indices $\lfloor i T/n\rfloor$, $i=0..n-1$, resized to 448$\times$252 and passed as an ordered image list with the prompt ``These are $n$ frames sampled in temporal order from a roadside traffic-accident video.'' followed by the question, the options as listed, and ``Answer with only the letter of the correct option ($\ell_1$, \ldots).''
+\subsection{Models and scoring}
+We evaluate Qwen2.5-VL-3B-Instruct in 4-bit NF4~\cite{dettmers2023qlora} (the setting that fits a free 16\,GB GPU) and Qwen2.5-VL-7B-Instruct in bf16~\cite{bai2025qwen25vl}. Frames are resized to 448$\times$252 and passed as an ordered image list after the sentence ``These are $n$ frames sampled in temporal order from a roadside traffic-accident video.'', followed by the question, the options as listed, and ``Answer with only the letter of the correct option (A, B, or C).'' with only the letters that exist. We run one forward pass and take the softmax of the next-token logits over the question's own letters. This cannot return a non-existent option, gives a distribution per item, and costs one forward pass; on average 0.99 of the full next-token probability already falls on valid letters (Table~\ref{tab:cost}), so the constraint rarely changes the answer.
 
-E1 decoded up to 10 tokens greedily and parsed the first standalone A/B/C. The new pipeline instead takes the next-token logits $z$ after the prompt and computes $p(\ell_i)=\mathrm{softmax}(z_{\ell_1},\dots,z_{\ell_k})_i$ over the question's own letters. This (i) cannot return a non-existent option, (ii) yields a distribution for order-sensitivity and debiasing analyses, and (iii) costs one forward pass. We also log the unconstrained top-1 token and the probability mass on valid letters to verify that the constraint rarely changes the answer.
+\subsection{Conditions}
+\emph{Probes}: frames shuffled (seeded per scene, never the identity), reversed, the middle frame only, and no frames. \emph{Ablations}: 1/2/4/8 frames; 8 frames shuffled; top and bottom 12\% of each frame blacked out (clock mask), ordered and shuffled; options re-lettered A, B, C in listed order; and label-free removal of each model's average letter preference (leave-one-out, after~\cite{zheng2024selection,zhao2021calibrate}). \emph{Repairs}: R1 asks the model to write a frame-by-frame description first (greedy, up to 160 tokens) and answers with it in the prompt; R2 runs YOLO11n~\cite{jocher2024yolo11} with ByteTrack~\cite{zhang2022bytetrack} on all 50 frames and adds a text list of tracked road users with entry/exit times and direction. We fixed the success rule before running: a repair counts only if accuracy rises \emph{and} shuffling hurts more than before.
 
-\subsection{Blind baselines}
-\emph{Always-A} answers ``A''. The \emph{text prior} picks the option whose content was most often correct in the held-out pool; the \emph{question-conditioned prior} first restricts the pool to questions with the same normalised wording (at least 5), falling back to the global prior. Neither sees the video or the evaluation labels. We report the stronger of the two priors.
+\subsection{Baseline and statistics}
+The \emph{text prior} picks the option whose text was most often correct in the held-out pool, optionally restricted to questions with the same wording; it never sees a video or an evaluation label. With 60 items per type, we report Wilson 95\% intervals~\cite{wilson1927} and compare conditions on the same items with exact McNemar tests~\cite{mcnemar1947}. Because paired accuracy can hide offsetting changes, we also report the share of answers that change. Following~\cite{feng2025breaking}, each correct ordered-frame answer is labelled \emph{blind-answerable} (also correct with no video), \emph{order-free} (still correct when shuffled) or \emph{order-dependent}.
 
-\subsection{Probes, ablations and repairs}
-\textbf{P1 shuffle} permutes the 4 frames with a per-scene seeded permutation that is never the identity; \textbf{P2 reverse}; \textbf{P4 single frame} keeps the middle frame; \textbf{no video} drops all frames. The \textbf{Order Sensitivity Score} is $\mathrm{OSS}=\mathrm{Acc}_\text{ordered}-\mathrm{Acc}_\text{shuffled}$; because $n=60$ makes accuracy differences noisy, we also report the flip rate (share of items whose answer changes) and an exact McNemar test~\cite{mcnemar1947}. Following~\cite{feng2025breaking} we label each correctly answered item as \emph{blind-answerable} (also correct with no video), \emph{order-free} (correct when shuffled) or \emph{order-dependent}.
-Ablations: \textbf{frame budget} 1/2/4/8; \textbf{clock mask} blacks out the top and bottom 12\% of each frame, ordered and shuffled (Sec.~\ref{sec:confound}); \textbf{relabel} re-letters options A, B, C in listed order without changing content or order; \textbf{letter-prior removal} divides each item's letter distribution by the mean distribution of the other items of its type and renormalises (label-free, leave-one-out; cf.~\cite{zheng2024selection,zhao2021calibrate}).
-Repairs: \textbf{R1 timeline-first} has the model first write a frame-by-frame description (greedy, 160 tokens), then answer with that timeline in the prompt; it is run on ordered and shuffled frames. \textbf{R2 detector evidence} runs YOLO11n with ByteTrack on all 50 frames and adds a text summary (number of tracked road users by class, entry/exit times, left/right and approach direction). \emph{Success rule, fixed before any repair run:} a repair counts only if accuracy rises \emph{and} OSS rises, i.e.\ the model becomes more hurt by shuffling.
-
-\subsection{Statistics}
-With 60 items per type, a 10-point difference is within noise. We report Wilson 95\% intervals~\cite{wilson1927}, exact two-sided binomial tests against chance, and exact McNemar tests for paired comparisons on the same items. No result is called an improvement without a paired test.
-
-\section{Experiments}\label{sec:experiments}
+\section{Experiments}\label{sec:exp}
 \subsection{Setup}
-E1 ran on Dec~1, 2026 on Google Colab (Tesla T4), \texttt{transformers} with \texttt{bitsandbytes} 4-bit, greedy decoding, 4 frames, 180 questions; raw outputs are in \texttt{results/results\_e1.jsonl}. SJSU HPC access was blocked during the project window, so the planned A100 runs with the 7B model did not happen; all numbers are for the 3B model. The analysis (\texttt{python -m t23.analyze}) regenerates every table and figure in this paper from the raw files.
+All E2/E3 runs used one NVIDIA A100 (40\,GB) on the SJSU HPC cluster, \texttt{transformers}~4.51.3, PyTorch~2.4.1: 14 conditions for the 3B model and 8 for the 7B model, 3,960 answers in total. An earlier run (E1, Dec.~1) used a Colab T4 with greedy text decoding; we use it only in Sec.~\ref{sec:failures}. Every number below is produced by \texttt{python -m t23.report} from the raw files in \texttt{results/runs/}.
 
-\subsection{E1: the VLM against blind baselines}\label{sec:e1}
+\subsection{Is the video needed?}
 \begin{table}[t]
 \centering
-\caption{E1 accuracy (n=60 per type) against baselines that never see the video. $p$: exact McNemar, VLM vs.\ the better blind prior. $^\dagger$Invalid: every answer was ``C'', which is not an option (Sec.~\ref{sec:failures}).}
-\label{tab:e1}
+\caption{Accuracy (\%) with and without video, $n=60$ per cell. $^{*}$: 4 frames vs.\ no video, exact McNemar $p<0.05$. The text prior never sees a clip.}
+\label{tab:blind}
 \small
-\resizebox{\linewidth}{!}{\input{generated/tab_e1.tex}}
+\resizebox{\linewidth}{!}{\input{generated/final_blind.tex}}
 \end{table}
+Table~\ref{tab:blind} answers this. The 3B model is at least as accurate without the video as with it on all three types (temporal 53 vs.\ 48, intent 62 vs.\ 57; neither difference significant). The 7B model gains from the video on intent questions only (63 vs.\ 47, $p=0.03$). Neither model beats the text prior on intent (67\%), and spatial accuracy is at chance for both. The prior is strong because 47 of the 60 intent questions share one wording (``How many moving vehicles have been or are going to be passed by the ego vehicle\ldots''), and ``[0,3]'' answers 74\% of such questions in the held-out pool. Measured against chance, both models look competent on temporal and intent; measured against the text prior, they do not.
 
-\begin{figure}[t]
+\subsection{Is frame order used?}
+\begin{table}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_e1_baselines.pdf}
-\caption{E1 accuracy with Wilson 95\% intervals. Dashed: chance. On temporal and intent questions the 3B VLM is not distinguishable from a text prior that never sees the clip.}
-\label{fig:e1}
-\end{figure}
-
-Table~\ref{tab:e1} and Fig.~\ref{fig:e1} give the headline. Measured against chance, the model looks competent: 28/60 (47\%) on temporal questions is above one third ($p=0.039$) and 35/60 (58\%) on intent is well above ($p<0.001$). Measured against the blind prior, neither holds up. On temporal questions the prior reaches 22/60; the VLM is right on 15 items the prior misses and wrong on 9 it gets, $p=0.31$. On intent questions the prior reaches 40/60, numerically \emph{better} than the VLM (6 vs.\ 11 discordant items, $p=0.33$). The reason is in the data: 47 of the 60 intent questions share one wording (``How many moving vehicles have been or are going to be passed by the ego vehicle\ldots''), and ``[0,3]'' is the answer to \IntPriorShare\% of such questions in the held-out pool and to 39 of our 60. Many ``temporal'' items are also counting questions with a temporal qualifier (``\ldots before collision''). Accuracy above chance on this split therefore says little about video understanding.
-
-\subsection{Failure mode: option-letter bias}\label{sec:bias}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_letter_bias.pdf}
-\caption{E1 answer letters vs.\ the balanced key. The model answers ``A'' on 51/60 temporal and 39/60 intent questions; on spatial questions it answers ``C'', a letter that is not an option.}
-\label{fig:bias}
-\end{figure}
-The model's answers are far from the balanced key (Fig.~\ref{fig:bias}): ``A'' on 51/60 temporal and 39/60 intent questions. In most benchmarks, letter and position coincide (A is listed first), so a preference for ``A'' could be a preference for the first option. M4R decouples them: on temporal questions the model chose the first-listed option only 21 times out of 60, about the 1/3 expected without position bias, while it chose the letter ``A'' 51 times. The bias is on the option-ID token, matching the mechanism Zheng~\emph{et al.}~\cite{zheng2024selection} identified in text LLMs. The consequence shows in per-letter recall. All 20 temporal items keyed ``A'' were answered correctly, but only 5 of 20 keyed ``B'' and 3 of 20 keyed ``C'': on the 40 items whose answer is not ``A'', temporal accuracy is 8/40 (20\%), \emph{below} chance. Intent shows the same shape (20/20, 13/20, 2/20). Most of E1's apparent temporal competence is the letter prior landing on ``A''-keyed items. The relabel and letter-prior-removal ablations in Table~\ref{tab:ablation} quantify how much accuracy moves when the ID prior is removed.
-
-\subsection{E2: order probes}\label{sec:e2}
-\begin{table*}[t]
-\centering
-\caption{E2 probe accuracy (\%) on the same 180 questions, constrained letter scoring, 3B 4-bit. OSS = ordered $-$ shuffled; flips = share of answers that change; $p$ = exact McNemar. ``--'': not yet run.}
+\caption{Order probes: accuracy (\%) on the same 180 questions, and the share of answers that change when the 4 frames are shuffled. No shuffled-vs-ordered difference is significant (all McNemar $p\geq0.5$).}
 \label{tab:probes}
 \small
-\input{generated/tab_probes.tex}
-\end{table*}
-\IfFileExists{figures/fig_probes.pdf}{%
-\begin{figure}[t]
+\resizebox{\linewidth}{!}{\input{generated/final_probes.tex}}
+\end{table}
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_probes.pdf}
-\caption{Accuracy under each probe (Wilson 95\% intervals).}
+\includegraphics[width=\linewidth]{figures/final_probes.pdf}
+\caption{Accuracy under each probe with Wilson 95\% intervals. Dashed: chance. Shuffling and reversing leave both models unchanged; removing the video only hurts the 7B model on intent.}
 \label{fig:probes}
-\end{figure}}{}
-Table~\ref{tab:probes} reports the probes. \textbf{Status:} the probe pipeline is implemented, unit-tested and verified end to end with a model-free dry run; the GPU runs (about 3--4 T4 hours in total, resumable) are being run for the final version. Before running, we recorded these predictions: (i) shuffled and reversed accuracy within $\pm$5 points of ordered for all types, i.e.\ order blindness; (ii) no-video accuracy within 10 points of full input on intent, given Sec.~\ref{sec:e1}; (iii) the rerun of the ordered condition with constrained scoring should reproduce E1's temporal and intent answers on most items, since E1's outputs were already single letters.
-\IfFileExists{figures/fig_categories.pdf}{%
+\end{figure*}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_categories.pdf}
-\caption{Correct answers split by what they survive: still correct with no video (blind-answerable), still correct when shuffled (order-free), or lost when shuffled (order-dependent).}
+\includegraphics[width=\linewidth]{figures/final_categories.pdf}
+\caption{Where correct ordered-frame answers come from. Of 190 correct answers across both models, 2 are lost when the frames are shuffled.}
 \label{fig:categories}
-\end{figure}}{}
+\end{figure}
+Shuffling or reversing the four frames moves accuracy by 5 points or less for every model and question type, and changes at most 12\% of individual answers (Table~\ref{tab:probes}, Fig.~\ref{fig:probes}). Splitting the correct answers (Fig.~\ref{fig:categories}): of 93 correct 3B answers, 81 are also correct with no video and 12 survive shuffling; none depends on order. Of 97 correct 7B answers, 68 are also correct with no video, 27 survive shuffling and 2 depend on order. The 7B model's extra intent accuracy is therefore visual but order-free: it comes from what is in the frames, not when.
 
 \subsection{Ablations}
 \begin{table}[t]
 \centering
-\caption{Ablations: accuracy (\%) by question type.}
+\caption{Ablations on Qwen2.5-VL-3B: accuracy (\%).}
 \label{tab:ablation}
 \small
-\resizebox{\linewidth}{!}{\input{generated/tab_ablation.tex}}
+\input{generated/final_ablation.tex}
 \end{table}
-\IfFileExists{figures/fig_frames.pdf}{%
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_frames.pdf}
-\caption{Accuracy against the number of frames (true order).}
-\label{fig:frames}
-\end{figure}}{}
-Table~\ref{tab:ablation} isolates three design choices: how many frames the model receives (1, 2, 4, 8), whether the burned-in clock is visible, and whether the option IDs carry the model's letter prior. A flat frame-budget curve would indicate that the model uses at most one frame's worth of evidence; a drop under relabelling with a balanced answer distribution would confirm that the ID prior, not perception, produces part of E1's accuracy.
+\textbf{Frame budget.} The 3B model scores the same with 1, 2, 4 or 8 frames (temporal 47, 50, 48, 48\%; Table~\ref{tab:ablation}). More frames add evidence the model does not use. At 8 frames, shuffling raised intent accuracy from 57\% to 67\% ($p=0.03$, 6 vs.\ 0 discordant items); among more than 20 paired order comparisons we treat this single $p<0.05$ as a likely chance finding.
 
-\subsection{E3: repairs}
+\textbf{Clock mask.} 51 of 60 clips burn a date and clock into every frame, so a shuffled clip still carries its order as text. Masking the top and bottom 12\% of the frame leaves both models as order-insensitive as before (Table~\ref{tab:probes}, last rows), so stable answers under shuffling are not explained by clock reading.
+
+\textbf{Option letters.} Re-lettering the options A, B, C in listed order, without changing their text or order, changes 47\% of the 3B model's temporal answers and 25\% of the 7B model's, while accuracy moves within noise. The small model's choices depend on the letter attached to an option as much as on the option. The 3B model still answers ``A'' on 37 of 60 temporal questions with ordered frames (key: 20). Removing each model's average letter preference without labels does not help: 3B temporal accuracy falls from 48\% to 43\%, 7B moves by at most 2 points.
+
+\subsection{Repairs}\label{sec:repairs}
 \begin{table}[t]
 \centering
-\caption{Repairs. A repair succeeds only if accuracy and temporal OSS both rise (rule fixed in advance).}
+\caption{Repairs on Qwen2.5-VL-3B. $\Delta_{\mathrm{shuffle}}$: ordered minus shuffled temporal accuracy (points); a repair should make it positive.}
 \label{tab:repairs}
 \small
-\resizebox{\linewidth}{!}{\input{generated/tab_repairs.tex}}
+\resizebox{\linewidth}{!}{\input{generated/final_repairs.tex}}
 \end{table}
-Table~\ref{tab:repairs} compares the direct answer with R1 and R2. R2 targets the dominant question form in this split, counting vehicles before the collision, by supplying tracked counts and directions as text. If R2 raises accuracy without raising OSS, the gain comes from counting evidence rather than from temporal reasoning, which the success rule is designed to expose.
+Neither repair passes the rule set in advance (Table~\ref{tab:repairs}). R1 lowers temporal accuracy from 48\% to 42\% ($p=0.45$) and leaves shuffling as harmless as before ($-2$ vs.\ $-3$ points). R2 leaves temporal and spatial unchanged and lowers intent from 57\% to 43\% ($p=0.13$, 15 answers lost vs.\ 7 gained). Under R2 the probability mass on valid letters drops from 0.99 to 0.86 (Table~\ref{tab:cost}): the long track list pulls the model away from the answer format. We did not diagnose the intent drop item by item; a plausible cause is that track counts are noisy (tracks split and are missed) and the model trusts the text over the frames.
 
 \subsection{Cost}
 \begin{table}[t]
 \centering
-\caption{Cost per question on a Colab T4 (3B, 4-bit): prompt tokens, median latency, peak GPU memory, and mean probability mass on valid letters.}
+\caption{Cost per question on one A100 40\,GB: mean prompt tokens, median latency, peak GPU memory, and mean probability mass on valid letters.}
 \label{tab:cost}
 \small
-\resizebox{\linewidth}{!}{\input{generated/tab_cost.tex}}
+\resizebox{\linewidth}{!}{\input{generated/final_cost.tex}}
 \end{table}
-With 14-pixel patches merged 2$\times$2, Qwen2.5-VL turns each 448$\times$252 frame into $32\cdot18/4=144$ visual tokens, so 4 frames add about 580 tokens and 8 frames about 1,150 to a prompt of roughly 100 text tokens. Table~\ref{tab:cost} reports measured latency and memory per condition.
+Each 448$\times$252 frame adds about 147 prompt tokens (144 visual tokens plus markers). Four frames take 0.24\,s per question for the 3B model in 2.9\,GB and 0.22\,s for the 7B model in 16.9\,GB (Table~\ref{tab:cost}); R1's generated timeline raises latency twentyfold to 5.2\,s. The 3B model's 2.9\,GB peak would fit an 8\,GB embedded board, which we did not test; the 7B model in bf16 would not.
 
 \section{Failure Analysis, Negative Results and Limitations}\label{sec:failures}
 \begin{figure*}[t]
@@ -215,31 +183,30 @@ With 14-pixel patches merged 2$\times$2, Qwen2.5-VL turns each 448$\times$252 fr
 \includegraphics[width=0.193\linewidth]{figures/frame_000002_3.jpg}\hfill
 \includegraphics[width=0.193\linewidth]{figures/frame_000002_0_masked.jpg}\\[2pt]
 \begin{minipage}{\linewidth}\scriptsize
-\textbf{Scene 000002}, the four frames the model sees (left to right, 0.0/1.2/2.5/3.7\,s) and frame~1 with the clock mask (right).
-\textbf{Temporal} ``How many cars are observed in the opposite direction of big truck before collision?'' A.~[8,11]\, C.~[0,3]\, B.~[4,7]: key B, E1 answer B (correct).
-\textbf{Spatial} ``\ldots is the truck to my front-left, front-right, back-left, or back-right?'' B.~left\, A.~right: key B, E1 answer \textcolor{warn}{C (not an option)}.
-\textbf{Intent} ``How many moving vehicles have been or are going to be passed\ldots'' B.~[4,7]\, A.~[8,11]\, C.~[0,3]: key B, E1 answer \textcolor{warn}{A}.
-Note the burned-in ``25.04.2012 09:46:35'' clock in the top strip, which advances across frames.
+\textbf{Scene 000002}: the four frames the models see (0.0, 1.2, 2.5, 3.7\,s) and frame 1 with the clock mask (right).
+\textbf{Temporal}: ``How many cars are observed in the opposite direction of big truck before collision?'' A.~[8,11]\, C.~[0,3]\, B.~[4,7]; key B.
+3B answers B with ordered, shuffled and reversed frames \emph{and with no video}; 7B answers C (wrong) with all three frame orders and B with no video.
+\textbf{Spatial}: ``\ldots is the truck to my front-left, front-right, back-left, or back-right?'' B.~left\, A.~right; key B. The E1 prompt asked for ``A, B, or C'' and the model answered \textcolor{warn}{C, which is not an option}.
 \end{minipage}
-\caption{Qualitative example. The same clip shows the three phenomena of Sec.~\ref{sec:failures}: a format failure on the spatial item, the letter-``A'' answer on the intent item, and an on-screen clock that preserves order under shuffling.}
+\caption{One clip, three failure modes: a correct answer that does not need the video, an answer that does not change with order, and a format failure. Note the clock ``25.04.2012 09:46:35'' in the top strip.}
 \label{fig:example}
 \end{figure*}
 
-\textbf{Spatial 0/60 was a prompt defect, not a measurement.} With two options, chance is 30/60, and 0/60 has $p<0.001$ under chance, which flagged it. The raw outputs show the model answered ``C'' on all 60 items. The spatial question names four directions (front-left, front-right, back-left, back-right) while the options are only left/right, and the E1 prompt asked for ``A, B, or C'' for every question. The model picked the third letter, and the parser, which accepted any of A/B/C, scored it as wrong instead of invalid. We therefore report spatial E1 as invalid, not as zero ability.
+\textbf{A score of 0/60 that was a prompt bug.} In E1 the spatial score was 0/60, which is far below the 30/60 expected by chance ($p<0.001$). The raw outputs showed the answer ``C'' on all 60 items (Fig.~\ref{fig:example}): the prompt asked for ``A, B, or C'' on two-option questions, and the parser accepted any of the three. Constrained scoring removes this failure; spatial accuracy is now at chance (Table~\ref{tab:blind}).
 
-\textbf{The first fix was a second defect.} The spatial-only rerun drafted on Dec~1 told the model ``A means left, B means right''. Because M4R scrambles letters, this mapping is wrong on 28 of the 60 spatial items (e.g.\ scene 000002, ``B.~left, A.~right''), and would have produced a plausible but corrupted spatial score. The rerun also never executed because the Colab runtime came up without a GPU, which in hindsight avoided publishing a wrong number. The final pipeline states no letter-to-meaning mapping and restricts scoring to each item's own letters; a unit test pins scene 000002.
+\textbf{The first fix was a second bug.} A rerun drafted on Dec.~1 told the model ``A means left, B means right''. Because M4R scrambles letters, this mapping is wrong on 28 of the 60 spatial items, and would have produced a plausible but corrupted score. It was caught by checking the data format, not the score.
 
-\textbf{Burned-in timestamps leak order.}\label{sec:confound} Inspecting one frame of every clip, 51 of 60 show a date/clock overlay (list in \texttt{results/overlay\_audit.json}). A shuffled clip therefore still carries its true order in text that a VLM can read, so high shuffled accuracy would not prove that a model ignores motion, and a model could appear order-sensitive by reading clocks. The masked ordered/shuffled pair controls for this; it costs some scene content at the frame edges.
+\textbf{Letter bias in E1.} With greedy decoding on a T4, the 3B model answered ``A'' on 51 of 60 temporal items. It was correct on all 20 items keyed ``A'' and on 8 of the other 40, below chance. Because letters are scrambled, we can tell this is a preference for the letter: the first-listed option was chosen only 21 times. The constrained A100 rerun reproduces E1's answer on 45 of 60 temporal items and lowers the ``A'' share to 37 of 60; the residual differences come from decoding (free text vs.\ letter scoring) and hardware.
 
-\textbf{Infrastructure negative results.} The SJSU HPC account locked during upload, the planned 7B/A100 runs did not happen, and one Colab session silently started on CPU. We now assert a GPU before loading the model and write results after every question, so a disconnect loses at most one item.
+\textbf{Negative results.} Our pre-registered predictions were order blindness (confirmed), no-video accuracy within 10 points on intent (confirmed for 3B, not for 7B), a flat frame-budget curve (confirmed), no change from the clock mask (confirmed), a lower ``A'' share and shifted accuracy after re-lettering (not confirmed: the share did not fall and accuracy stayed within noise), and an intent gain from detector evidence (wrong: intent fell 14 points).
 
-\textbf{Limitations.} 60 clips per type gives wide intervals (about $\pm$12 points); only one compact model has been run; the questions are multiple choice, so open-ended cause hallucination is not measured; the clips are dashcam rather than fixed roadside cameras; and the blind prior is fitted on the same split's distribution, which is exactly what makes it a fair ``no video'' reference but also means it would not transfer to a differently balanced split.
+\textbf{Limitations.} With 60 items per type, 95\% intervals are about $\pm$12 points, enough to show that order effects are consistently near zero across two models and several controls, but not to detect small effects. We test one model family at two sizes, multiple-choice questions only (open-ended cause hallucination is not measured), and the Easy level of one split, whose skewed answer distribution is part of the result. Clips are dashcam footage rather than fixed roadside cameras; our CADP plan was dropped because its download is no longer available.
 
 \section{Conclusion and Future Work}
-On a 180-question crash-video diagnostic set, a compact VLM that looks above chance is not distinguishable from a text-only prior, and its answers are shaped by a preference for the letter ``A''. For autonomous-systems use, the practical rule is that a VLM's crash explanation should be trusted only after it beats a blind baseline on the same question distribution and gets measurably worse when the video is scrambled, with order leaks such as on-screen clocks removed. Next steps: complete the E2/E3 runs in this pipeline; add Qwen2.5-VL-7B and a second model family; extend to the M4R medium/hard splits, whose answer distributions differ; and rebalance or debias the option IDs before using any score as evidence of temporal reasoning.
+On 180 dashcam crash questions, Qwen2.5-VL at 3B and 7B does not use frame order, the 3B model does not need the video at all, and a text-only prior matches both. Accuracy on such benchmarks should be reported next to two controls, accuracy with no video and accuracy with shuffled frames; a model whose crash explanation is to be trusted should beat the first and fall under the second. Next steps are the Medium and Hard levels, whose answer distributions differ; other model families; and a training-side repair, such as contrastive fine-tuning on ordered versus shuffled clips, since prompting alone did not help.
 
 \section*{Acknowledgment}
-I thank Prof.\ Kaikai Liu for feedback on the proposal. AI assistants were used for literature search, code scaffolding and drafting; every number in this paper is computed by the released analysis script from the raw result files.
+I thank Prof.\ Kaikai Liu for feedback on the proposal and the SJSU College of Engineering HPC for GPU time. AI assistants were used for code scaffolding, literature search and editing; all numbers are computed by the released scripts from the raw result files, and all references were checked against their arXiv or ACL Anthology pages.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

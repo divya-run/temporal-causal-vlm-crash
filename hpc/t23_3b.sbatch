@@ -19,6 +19,7 @@ BASE=/data/cmpe249-fa26/students/$USER
 export HF_HOME=$BASE/cache/huggingface TORCH_HOME=$BASE/cache/torch YOLO_CONFIG_DIR=$BASE/cache/ultralytics
 source $BASE/t23/env/bin/activate 2>/dev/null || export PATH="$BASE/t23/env/bin:$PATH"
 cd "$SLURM_SUBMIT_DIR"
+source hpc/pick_gpu.sh
 ARGS="--qa-dir data/M4R/land_space/short/easy --video-dir data/M4R/land_space/short/videos --out results/runs"
 # core first, so the headline numbers exist even if the job is cut off; reruns resume
 for tier in core ablation repair; do

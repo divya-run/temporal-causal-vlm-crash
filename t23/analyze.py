@@ -58,8 +58,19 @@ def load_runs(run_dir: Path) -> dict[str, dict[str, dict]]:
 
 
 # ----------------------------------------------------------------- metrics
+def is_ok(r: dict, q: Question) -> bool:
+    """Correct in the row's own letter space (relabel4 re-letters options, so its gt differs)."""
+    return r["pred"] == r.get("gt", q.ground_truth)
+
+
+def answer_content(r: dict, q: Question):
+    """What the model chose, as option text, so answers compare across letterings."""
+    c = r.get("content") or q.content
+    return c.get(r["pred"]) if r["pred"] else None
+
+
 def acc_of(rows: dict, qs: list[Question]):
-    k = sum(1 for q in qs if (q.qtype, q.scene) in rows and rows[(q.qtype, q.scene)]["pred"] == q.ground_truth)
+    k = sum(1 for q in qs if (q.qtype, q.scene) in rows and is_ok(rows[(q.qtype, q.scene)], q))
     n = sum(1 for q in qs if (q.qtype, q.scene) in rows)
     return k, n
 
@@ -74,10 +85,10 @@ def paired(rows_a: dict, rows_b: dict, qs: list[Question]):
             continue
         ra, rb = rows_a[key], rows_b[key]
         n += 1
-        ca, cb = ra["pred"] == q.ground_truth, rb["pred"] == q.ground_truth
+        ca, cb = is_ok(ra, q), is_ok(rb, q)
         b += ca and not cb
         c += cb and not ca
-        flips += ra["pred"] != rb["pred"]
+        flips += answer_content(ra, q) != answer_content(rb, q)
         pa, pb = ra.get("probs"), rb.get("probs")
         if pa and pb and "relabel" not in str(rb.get("cond")):
             tv.append(0.5 * sum(abs(pa[L] - pb.get(L, 0)) for L in pa))
@@ -339,7 +350,7 @@ def main(argv=None):
                 key = (t, q.scene)
                 if key not in R["orig4"]:
                     continue
-                ok = lambda c: key in R[c] and R[c][key]["pred"] == q.ground_truth
+                ok = lambda c: key in R[c] and is_ok(R[c][key], q)
                 if not ok("orig4"):
                     cc["wrong"] += 1
                 elif ok("blind"):

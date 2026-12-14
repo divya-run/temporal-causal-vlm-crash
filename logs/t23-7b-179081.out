@@ -1,0 +1,40 @@
+job 179081 on cs002.hpc.coe, started Thu Dec  3 01:46:20 AM PST 2026
+name, memory.total [MiB], driver_version
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+NVIDIA A100-PCIE-40GB, 40960 MiB, 590.44.01
+180 questions, conditions: ['orig4', 'shuffle4', 'reverse4', 'single1', 'blind', 'relabel4', 'orig4_mask', 'shuffle4_mask'] -> results/runs/Qwen2.5-VL-7B-Instruct-bf16
+  orig4: 20 new, 11/20 correct, 0.22s/q
+  orig4: 40 new, 19/40 correct, 0.22s/q
+  orig4: 60 new, 32/60 correct, 0.22s/q
+  orig4: 80 new, 41/80 correct, 0.22s/q
+  orig4: 100 new, 49/100 correct, 0.23s/q
+  orig4: 120 new, 59/120 correct, 0.22s/q
+  orig4: 140 new, 73/140 correct, 0.22s/q
+  orig4: 160 new, 83/160 correct, 0.22s/q
+  orig4: 180 new, 97/180 correct, 0.22s/q
+orig4 done in 45s (180 new rows)
+  shuffle4: 20 new, 12/20 correct, 0.22s/q
+  shuffle4: 40 new, 20/40 correct, 0.22s/q
+  shuffle4: 60 new, 32/60 correct, 0.22s/q
+  shuffle4: 80 new, 41/80 correct, 0.22s/q
+  shuffle4: 100 new, 48/100 correct, 0.23s/q
+  shuffle4: 120 new, 58/120 correct, 0.22s/q
+  shuffle4: 140 new, 72/140 correct, 0.22s/q
+  shuffle4: 160 new, 82/160 correct, 0.23s/q
+  shuffle4: 180 new, 95/180 correct, 0.23s/q
+shuffle4 done in 40s (180 new rows)
+  reverse4: 20 new, 12/20 correct, 0.22s/q
+  reverse4: 40 new, 20/40 correct, 0.22s/q
+  reverse4: 60 new, 33/60 correct, 0.22s/q
+  reverse4: 80 new, 43/80 correct, 0.23s/q
+  reverse4: 100 new, 50/100 correct, 0.23s/q
+  reverse4: 120 new, 60/120 correct, 0.22s/q
+  reverse4: 140 new, 74/140 correct, 0.23s/q
+  reverse4: 160 new, 83/160 correct, 0.23s/q
+  reverse4: 180 new, 96/180 correct, 0.22s/q
+reverse4 done in 41s (180 new rows)
+  single1: 20 new, 10/20 correct, 0.08s/q
+  single1: 40 new, 18/40 correct, 0.08s/q
+  single1: 60 new, 26/60 correct, 0.08s/q
