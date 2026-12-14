@@ -4,7 +4,7 @@
 
 Divya Rajasekar · CMPE 249 Intelligent Autonomous Systems, San José State University, Fall 2026 (Team T23, solo)
 
-📄 [Final report (PDF)](paper/main.pdf) · 🎬 [2-minute video](https://youtu.be/REPLACE-WITH-VIDEO-ID) · 📓 [Colab notebook](notebooks/T23_run_all_experiments.ipynb)
+📄 [Final report (PDF)](paper/main.pdf) · 📓 [Colab notebook](notebooks/T23_run_all_experiments.ipynb)
 
 ---
 
