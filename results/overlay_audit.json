@@ -1,0 +1,7 @@
+{
+ "method": "Manual inspection of frame 25 of each clip (contact sheet), Dec 3 2026. A clip counts as having an overlay if any burned-in date or clock text is visible.",
+ "n_clips": 60,
+ "no_visible_overlay": ["000023", "000033", "000034", "000037", "000044", "000045", "000046", "000056", "000057"],
+ "with_overlay_count": 51,
+ "note": "All 60 clips are ego-vehicle dashcam footage, not fixed roadside CCTV."
+}

@@ -3,26 +3,35 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Data (large, download separately — see README)
-data/
-
-# Results / logs
-results/
-*.log
-runs/
+# Data (download with scripts/download_data.py; see README)
+data
+datasets/
 
 # Model weights / checkpoints
 *.pt
 *.safetensors
 checkpoints/
 lora_adapters/
+yolo*.pt
 
-# Env
+# LaTeX build artifacts (the compiled PDF is kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Env / OS
 .venv/
 venv/
 .env
-
-# OS/editor
 .DS_Store
 .vscode/
 .idea/
+*.log
+video/scenes/
+video/*.mp4
+logs/
