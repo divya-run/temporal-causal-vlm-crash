@@ -36,8 +36,10 @@ python --version
 #    Versions pinned so the run is reproducible.
 pip install -q -U pip
 pip install -q torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu118
-pip install -q "transformers==4.51.3" "accelerate>=0.34" "bitsandbytes==0.45.5" qwen-vl-utils \
-    opencv-python-headless pillow numpy matplotlib huggingface_hub pytest "ultralytics>=8.3"
+# The exact versions the reported runs used (a newer accelerate fails with torch 2.4.1, job 179076).
+pip install -q "transformers==4.51.3" "accelerate==1.6.0" "bitsandbytes==0.45.5" \
+    "huggingface_hub==0.30.2" "safetensors==0.5.3" "tokenizers==0.21.1" qwen-vl-utils \
+    opencv-python-headless pillow numpy matplotlib pytest "ultralytics>=8.3"
 python -c "import torch, transformers; print('torch', torch.__version__, 'cuda build', torch.version.cuda, '| transformers', transformers.__version__)"
 
 # 3. Data: 60 clips + QA JSONs (~30 MB) into the repo's data/ folder

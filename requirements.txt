@@ -3,14 +3,16 @@ numpy
 matplotlib>=3.7
 pillow
 opencv-python-headless
-huggingface_hub
 pytest
 
-# Model runs (GPU; installed by the Colab notebook)
-torch>=2.2
-transformers>=4.49
-accelerate>=0.34
-bitsandbytes>=0.43
+# Model runs (GPU). Exact versions of the reported HPC runs; hpc/setup_t23.sh installs these.
+# torch 2.4.1 + torchvision 0.19.1 from the cu118 index: see hpc/setup_t23.sh
+transformers==4.51.3
+accelerate==1.6.0
+bitsandbytes==0.45.5
+huggingface_hub==0.30.2
+safetensors==0.5.3
+tokenizers==0.21.1
 qwen-vl-utils
 # R2 repair only
 ultralytics>=8.3

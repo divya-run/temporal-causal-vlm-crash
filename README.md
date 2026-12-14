@@ -10,7 +10,7 @@ Divya Rajasekar · CMPE 249 Intelligent Autonomous Systems, San José State Univ
 
 ## The question
 
-A compact vision-language model can answer crash-video questions above chance. Did it use the video to do that, and did it use the video's **order**? We test this on 180 multiple-choice questions (60 dashcam clips × temporal / spatial / intent) from [AccidentBench / M4R](https://huggingface.co/datasets/Open-Space-Reasoning/M4R) with Qwen2.5-VL-3B (4-bit, 4 frames, Colab T4).
+A compact vision-language model can answer crash-video questions above chance. Did it use the video to do that, and did it use the video's **order**? We test this on 180 multiple-choice questions (60 dashcam clips × temporal / spatial / intent) from [AccidentBench / M4R](https://huggingface.co/datasets/Open-Space-Reasoning/M4R) with Qwen2.5-VL-3B (4-bit) and Qwen2.5-VL-7B, 4 frames per clip, on an SJSU HPC A100.
 
 ## Results (SJSU HPC, one A100 40 GB, 3,960 answers)
 
@@ -77,6 +77,16 @@ legacy/                 Sep 2026 CrashSight scaffold (dataset never released; no
 
 ## Reproduce
 
+**What there is to run.** This is an evaluation study: no model is trained or fine-tuned, so there are
+no checkpoints of our own. Every result is inference with the public Qwen2.5-VL weights, and the two
+"repairs" (E3) change only the prompt. The steps below cover evaluation (step 2) and the analysis
+that turns its raw answers into the paper's tables (step 1).
+
+**Environment.** Python 3.12. Analysis: `pip install -r requirements.txt` (CPU is enough).
+Model runs, as used for the paper: torch 2.4.1 + CUDA 11.8 wheels, transformers 4.51.3,
+accelerate 1.6.0, bitsandbytes 0.45.5 on one A100 40 GB; `bash hpc/setup_t23.sh` builds exactly
+this environment. Any GPU with 8 GB runs the 3B model; the 7B model needs about 17 GB.
+
 **1. Analysis, figures and paper (CPU, 1 minute)**
 
 ```bash
@@ -103,13 +113,17 @@ python -m t23.run_eval --qa-dir data/M4R/land_space/short/easy \
 | ablation | `orig2` `orig8` `shuffle8` `relabel4` `orig4_mask` `shuffle4_mask` | frame budget, option letters, clock mask |
 | repair (E3) | `r1_orig4` `r1_shuffle4` `r2_orig4` | timeline-first prompting, detector evidence |
 
-Model: `Qwen/Qwen2.5-VL-3B-Instruct` from Hugging Face (downloaded automatically, ~7 GB; no fine-tuned checkpoints). Data: `Open-Space-Reasoning/M4R`, `land_space/short/easy`, scenes 000001–000060 (~30 MB).
+Models: `Qwen/Qwen2.5-VL-3B-Instruct` (run in 4-bit) and `Qwen/Qwen2.5-VL-7B-Instruct` (bf16) from Hugging Face, downloaded automatically (~7 GB and ~16 GB). Data: `Open-Space-Reasoning/M4R`, `land_space/short/easy`, scenes 000001–000060 (~30 MB).
 
 **Success rule for repairs, fixed before running:** a repair counts only if accuracy rises **and** the Order Sensitivity Score (ordered − shuffled accuracy) rises.
 
 ## History
 
-The proposal targeted CrashSight (never released) and then CADP (download link dead), so the study moved to AccidentBench/M4R; see `docs/T23-Project-Plan.txt` §11. The SJSU HPC account locked on Nov 30, so all runs use a Colab T4 and the 3B model. These detours are kept in `docs/`, `hpc/` and `legacy/` rather than deleted.
+The proposal targeted CrashSight (never released) and then CADP (download link dead), so the study moved to AccidentBench/M4R; see `docs/T23-Project-Plan.txt` §11. The first experiment (E1, Dec 1) ran on a Colab T4 while the SJSU HPC account was locked; once access returned, all reported E2/E3 results ran on the SJSU HPC A100 for both models (Dec 3, `logs/`). These detours are kept in `docs/`, `hpc/` and `legacy/` rather than deleted.
+
+## Contributions
+
+Solo project (Team T23): all design, experiments, analysis and writing by Divya Rajasekar; every commit in this history is hers. AI assistance (Anthropic's Claude) was used for code, literature search and editing, as disclosed in the report; all numbers were checked against the logs and raw result files listed above.
 
 ## References
 
