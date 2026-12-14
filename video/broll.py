@@ -79,7 +79,7 @@ def b1_reveal(t):  # 12 s
 def b2_probes(t):  # 12 s
     img = BG_LIGHT.copy()
     d = ImageDraw.Draw(img)
-    text(d, (130, 90), "Shuffling barely moves the answers; removing the video rarely does", DISP(64), INK, alpha=appear(t, 0), bg=PAPER)
+    text(d, (130, 90), "Shuffle the frames: the answers barely move", DISP(64), INK, alpha=appear(t, 0), bg=PAPER)
     text(d, (130, 180), "Accuracy (%) on all 180 crash questions, five models", REG(36), INK2, alpha=appear(t, 0.3), bg=PAPER)
     conds = [("orig4", "In order", ROSE), ("shuffle4", "Shuffled", LILAC), ("blind", "No video", CORAL)]
     names = {"3B": "Qwen2.5-VL-3B", "7B": "Qwen2.5-VL-7B"}
