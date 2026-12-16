@@ -79,40 +79,40 @@ def b1_reveal(t):  # 12 s
 def b2_probes(t):  # 12 s
     img = BG_LIGHT.copy()
     d = ImageDraw.Draw(img)
-    text(d, (130, 100), "Scramble it or remove it — the answers barely move", DISP(64), INK, alpha=appear(t, 0), bg=PAPER)
-    text(d, (130, 190), "Temporal questions, accuracy (%), 60 questions per bar", REG(36), INK2, alpha=appear(t, 0.3), bg=PAPER)
-    conds = [("orig4", "In order"), ("shuffle4", "Shuffled"), ("reverse4", "Backwards"), ("single1", "One frame"), ("blind", "No video")]
-    for mi, model in enumerate(["3B", "7B"]):
-        x0 = 130 + mi * 860
-        text(d, (x0, 290), f"Qwen2.5-VL-{model}", BOLD(44), ROSE, alpha=appear(t, 0.5), bg=PAPER)
-        for i, (c, lab) in enumerate(conds):
-            k = N["probe"][model][c]["temporal"] if c != "blind" else N["acc"][model]["temporal"]["blind"]
-            v = 100 * k / 60
-            a = appear(t, 1.2 + 0.35 * i + 0.4 * mi, 0.9)
-            y = 380 + i * 112
-            text(d, (x0, y + 14), lab, SEMI(36), INK, alpha=appear(t, 0.8), bg=PAPER)
-            bw = int(440 * v / 100 * a)
-            col = CORAL if c == "blind" else ROSE if c == "orig4" else LILAC
-            d.rounded_rectangle([x0 + 250, y, x0 + 250 + max(bw, 30), y + 70], 35, fill=col)
+    text(d, (130, 90), "Shuffle the frames: the answers barely move", DISP(64), INK, alpha=appear(t, 0), bg=PAPER)
+    text(d, (130, 180), "Accuracy (%) on all 180 crash questions, five models", REG(36), INK2, alpha=appear(t, 0.3), bg=PAPER)
+    conds = [("orig4", "In order", ROSE), ("shuffle4", "Shuffled", LILAC), ("blind", "No video", CORAL)]
+    names = {"3B": "Qwen2.5-VL-3B", "7B": "Qwen2.5-VL-7B"}
+    fam = N["families"]
+    lx, x0, scale = 130, 560, 1100 / 100
+    for j, (c, lab, col) in enumerate(conds):  # legend
+        text(d, (x0 + j * 300 + 50, 255), lab, SEMI(34), INK, alpha=appear(t, 0.6), bg=PAPER)
+        d.rounded_rectangle([x0 + j * 300, 258, x0 + j * 300 + 36, 294], 10, fill=col)
+    for mi, (short, F) in enumerate(fam.items()):
+        y = 340 + mi * 140
+        text(d, (lx, y + 34), names.get(short, short), BOLD(38), INK, alpha=appear(t, 0.8 + 0.15 * mi), bg=PAPER)
+        for j, (c, lab, col) in enumerate(conds):
+            k = sum(F[q][c] for q in ("temporal", "spatial", "intent"))
+            v = 100 * k / 180
+            a = appear(t, 1.3 + 0.45 * mi + 0.12 * j, 0.8)
+            bw = int(v * scale * 0.85 * a)
+            yy = y + j * 38
+            d.rounded_rectangle([x0, yy, x0 + max(bw, 20), yy + 32], 16, fill=col)
             if a > 0.95:
-                text(d, (x0 + 250 + bw + 18, y + 12), f"{v:.0f}", BOLD(40), INK, bg=PAPER)
-        # chance marker
-        cx = x0 + 250 + int(440 / 3)
-        d.line([(cx, 370), (cx, 940)], fill=(201, 170, 185), width=3)
-        text(d, (cx, 950), "chance", REG(26), INK2, anchor="ma", alpha=appear(t, 1), bg=PAPER)
+                text(d, (x0 + bw + 14, yy - 2), f"{v:.0f}", SEMI(30), INK, bg=PAPER)
     return img
 
 
 def b3_two(t):  # 9 s
     img = BG_DARK.copy()
     d = ImageDraw.Draw(img)
-    tot = N["correct_total"]
-    dep = N["order_dependent_total"]
+    tot = N["families_correct_total"]
+    dep = N["families_order_dependent_total"]
     shown = int(round(dep * min(1, max(0, (t - 0.8) / 1.2))))
     text(d, (W / 2, 250), f"{shown} / {tot}", DISP(260), ROSE_L, anchor="ma", alpha=appear(t, 0.2), bg=(70, 38, 75))
     para(d, (360, 600), "correct answers that actually needed the frames in the right order", SEMI(54), (255, 241, 246), 1200,
          alpha=appear(t, 1.6), bg=(75, 40, 80))
-    text(d, (W / 2, 860), "Qwen2.5-VL-3B and 7B · 180 crash questions each", REG(36), (228, 195, 214), anchor="ma",
+    text(d, (W / 2, 860), "5 AI models · 4 families · 180 crash questions each", REG(36), (228, 195, 214), anchor="ma",
          alpha=appear(t, 3), bg=(80, 42, 84))
     return img
 
@@ -132,13 +132,12 @@ def b4_end(t):  # 6 s
 def lower_third():
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    x, y = 90, 860
-    name, sub = "Divya Rajasekar", "MS Software Engineering · SJSU · CMPE 249"
-    w = max(d.textlength(name, font=BOLD(56)), d.textlength(sub, font=REG(32))) + 80
-    d.rounded_rectangle([x, y, x + w, y + 150], 36, fill=(255, 244, 246, 235))
-    d.rounded_rectangle([x, y, x + 14, y + 150], 7, fill=ROSE + (255,))
-    d.text((x + 44, y + 22), name, font=BOLD(56), fill=INK + (255,))
-    d.text((x + 44, y + 94), sub, font=REG(32), fill=INK2 + (255,))
+    x, y = 90, 900
+    name = "Divya Rajasekar"
+    w = d.textlength(name, font=BOLD(64)) + 90
+    d.rounded_rectangle([x, y, x + w, y + 110], 32, fill=(255, 244, 246, 235))
+    d.rounded_rectangle([x, y, x + 14, y + 110], 7, fill=ROSE + (255,))
+    d.text((x + 46, y + 18), name, font=BOLD(64), fill=INK + (255,))
     im.save(f"{OUT}/lower_third.png")
 
 

@@ -58,12 +58,22 @@ def build_take(i, t):
           f"[face][lt]overlay=0:0:shortest=0:enable='between(t,0,{lt_secs})'[v0]")
     face_secs = dur
     last = "v0"
+    # side-panel overlays: [png, from, to] in seconds of this take; they fade in and out
+    for j, (png, t0, t1) in enumerate(t.get("overlays", [])):
+        t1 = min(float(t1), dur)
+        idx = 2 + j
+        inputs += ["-loop", "1", "-i", png]
+        fc += (f";[{idx}:v]format=rgba,fade=t=in:st={t0}:d=0.35:alpha=1,"
+               f"fade=t=out:st={max(t0, t1 - 0.35)}:d=0.35:alpha=1[o{j}];"
+               f"[{last}][o{j}]overlay=0:0:shortest=0:enable='between(t,{t0},{t1})'[w{j}]")
+        last = f"w{j}"
     if t.get("broll"):
         b = f"{BROLL}/{t['broll']}.mp4"
         at = float(t.get("broll_at", 0))
-        bd = min(duration(b), dur - at)
+        bd = min(duration(b), dur - at, float(t.get("broll_len", 1e9)))
+        bidx = 2 + len(t.get("overlays", []))
         inputs += ["-i", b]
-        fc += (f";[2:v]fps={FPS},trim=0:{bd},setpts=PTS-STARTPTS+{at}/TB[b];"
+        fc += (f";[{bidx}:v]fps={FPS},trim=0:{bd},setpts=PTS-STARTPTS+{at}/TB[b];"
                f"[{last}][b]overlay=0:0:enable='between(t,{at},{at + bd})'[v1]")
         last = "v1"
         face_secs -= bd
@@ -91,6 +101,10 @@ def main(plan_path):
     plan = json.load(open(plan_path))
     os.makedirs(TMP, exist_ok=True)
     segs, total, face = [], 0.0, 0.0
+    if plan.get("intro_card"):
+        out, d = build_card(plan["intro_card"], 99)
+        segs.append(out)
+        total += d
     for i, t in enumerate(plan["takes"]):
         out, d, f = build_take(i, t)
         segs.append(out)

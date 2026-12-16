@@ -29,7 +29,9 @@
 \Large Order Probes and Blind Baselines on Dashcam Accident Video}
 
 \author{\IEEEauthorblockN{Divya Rajasekar}
-\IEEEauthorblockA{San Jos\'e State University}}
+\IEEEauthorblockA{San Jos\'e State University\\
+Code: \href{\RepoURL}{\nolinkurl{github.com/divya-run/temporal-causal-vlm-crash}}\\
+Video: \href{https://youtu.be/azxJ4APwSiA}{\nolinkurl{youtu.be/azxJ4APwSiA}}}}
 
 \maketitle
 
@@ -42,7 +44,7 @@ A model that narrates a crash fluently but has the order of events wrong is wors
 
 Benchmark accuracy does not say where a correct answer came from. In general video QA, frontier models barely change when frames are shuffled~\cite{feng2025breaking,xue2025arrow}, one frame often suffices~\cite{lei2023singleframe}, answer priors carry much of a temporal score~\cite{rahman2026temporal}, and language models favour particular option letters~\cite{zheng2024selection}. We found no such checks reported on AccidentBench; concurrent work applies similar controls to driving VQA with larger models~\cite{rickesh2026loadbearing} and audits text-only shortcuts in traffic-accident QA~\cite{korkut2026modality}.
 
-\textbf{Research question.} When a compact VLM answers a crash question correctly, how much of that came from the video, and how much from the order of its frames?
+\textbf{Research question (Research track).} When a compact VLM answers a crash question correctly, how much of that came from the video, and how much from the order of its frames?
 
 \textbf{Claim.} On a 180-question AccidentBench subset, five compact VLMs from four families are insensitive to frame order, the video itself rarely changes their accuracy, and none beats a text-only prior on intent questions; accuracy on this benchmark is therefore not evidence of temporal reasoning without no-video and shuffled-video controls.
 
