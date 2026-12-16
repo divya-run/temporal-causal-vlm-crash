@@ -61,7 +61,7 @@ def build_take(i, t):
     if t.get("broll"):
         b = f"{BROLL}/{t['broll']}.mp4"
         at = float(t.get("broll_at", 0))
-        bd = min(duration(b), dur - at)
+        bd = min(duration(b), dur - at, float(t.get("broll_len", 1e9)))
         inputs += ["-i", b]
         fc += (f";[2:v]fps={FPS},trim=0:{bd},setpts=PTS-STARTPTS+{at}/TB[b];"
                f"[{last}][b]overlay=0:0:enable='between(t,{at},{at + bd})'[v1]")

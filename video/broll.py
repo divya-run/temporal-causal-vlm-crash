@@ -132,13 +132,12 @@ def b4_end(t):  # 6 s
 def lower_third():
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    x, y = 90, 860
-    name, sub = "Divya Rajasekar", "MS Software Engineering · SJSU · CMPE 249"
-    w = max(d.textlength(name, font=BOLD(56)), d.textlength(sub, font=REG(32))) + 80
-    d.rounded_rectangle([x, y, x + w, y + 150], 36, fill=(255, 244, 246, 235))
-    d.rounded_rectangle([x, y, x + 14, y + 150], 7, fill=ROSE + (255,))
-    d.text((x + 44, y + 22), name, font=BOLD(56), fill=INK + (255,))
-    d.text((x + 44, y + 94), sub, font=REG(32), fill=INK2 + (255,))
+    x, y = 90, 900
+    name = "Divya Rajasekar"
+    w = d.textlength(name, font=BOLD(64)) + 90
+    d.rounded_rectangle([x, y, x + w, y + 110], 32, fill=(255, 244, 246, 235))
+    d.rounded_rectangle([x, y, x + 14, y + 110], 7, fill=ROSE + (255,))
+    d.text((x + 46, y + 18), name, font=BOLD(64), fill=INK + (255,))
     im.save(f"{OUT}/lower_third.png")
 
 
